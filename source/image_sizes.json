@@ -1,0 +1,378 @@
+{
+ "logo": [
+  400,
+  155
+ ],
+ "hero-crowd": [
+  1600,
+  900
+ ],
+ "santa-please-cover": [
+  1200,
+  675
+ ],
+ "christmas-bar-rendering": [
+  1200,
+  900
+ ],
+ "buccis-dining": [
+  1200,
+  900
+ ],
+ "brunch-house": [
+  1200,
+  900
+ ],
+ "logo-614now": [
+  300,
+  109
+ ],
+ "logo-heritage-ohio": [
+  512,
+  180
+ ],
+ "besties-straws": [
+  1200,
+  900
+ ],
+ "sponsor-crowd": [
+  1500,
+  836
+ ],
+ "marion-aerial": [
+  1500,
+  736
+ ],
+ "food-spread": [
+  1500,
+  1125
+ ],
+ "pink-banner": [
+  1500,
+  844
+ ],
+ "pink-card": [
+  1200,
+  1200
+ ],
+ "gallery-01": [
+  1500,
+  844
+ ],
+ "gallery-01-sm": [
+  720,
+  405
+ ],
+ "gallery-02": [
+  1500,
+  1125
+ ],
+ "gallery-02-sm": [
+  720,
+  540
+ ],
+ "gallery-03": [
+  1500,
+  937
+ ],
+ "gallery-03-sm": [
+  720,
+  450
+ ],
+ "gallery-04": [
+  1500,
+  1125
+ ],
+ "gallery-04-sm": [
+  720,
+  540
+ ],
+ "gallery-05": [
+  1500,
+  1000
+ ],
+ "gallery-05-sm": [
+  720,
+  480
+ ],
+ "gallery-06": [
+  1500,
+  1125
+ ],
+ "gallery-06-sm": [
+  720,
+  540
+ ],
+ "gallery-07": [
+  1500,
+  2100
+ ],
+ "gallery-07-sm": [
+  720,
+  1008
+ ],
+ "gallery-08": [
+  1500,
+  1000
+ ],
+ "gallery-08-sm": [
+  720,
+  480
+ ],
+ "gallery-09": [
+  1500,
+  1125
+ ],
+ "gallery-09-sm": [
+  720,
+  540
+ ],
+ "gallery-10": [
+  1500,
+  1125
+ ],
+ "gallery-10-sm": [
+  720,
+  540
+ ],
+ "gallery-11": [
+  1500,
+  844
+ ],
+ "gallery-11-sm": [
+  720,
+  405
+ ],
+ "gallery-12": [
+  1500,
+  2000
+ ],
+ "gallery-12-sm": [
+  720,
+  960
+ ],
+ "gallery-13": [
+  1500,
+  938
+ ],
+ "gallery-13-sm": [
+  720,
+  450
+ ],
+ "gallery-14": [
+  1500,
+  1000
+ ],
+ "gallery-14-sm": [
+  720,
+  480
+ ],
+ "gallery-15": [
+  1500,
+  938
+ ],
+ "gallery-15-sm": [
+  720,
+  450
+ ],
+ "gallery-16": [
+  1500,
+  1072
+ ],
+ "gallery-16-sm": [
+  720,
+  515
+ ],
+ "gallery-17": [
+  1500,
+  1125
+ ],
+ "gallery-17-sm": [
+  720,
+  540
+ ],
+ "gallery-18": [
+  1500,
+  2250
+ ],
+ "gallery-18-sm": [
+  720,
+  1080
+ ],
+ "gallery-19": [
+  1500,
+  1072
+ ],
+ "gallery-19-sm": [
+  720,
+  515
+ ],
+ "gallery-20": [
+  1500,
+  2100
+ ],
+ "gallery-20-sm": [
+  720,
+  1008
+ ],
+ "gallery-21": [
+  1500,
+  1125
+ ],
+ "gallery-21-sm": [
+  720,
+  540
+ ],
+ "gallery-22": [
+  1500,
+  1000
+ ],
+ "gallery-22-sm": [
+  720,
+  480
+ ],
+ "gallery-23": [
+  1500,
+  1125
+ ],
+ "gallery-23-sm": [
+  720,
+  540
+ ],
+ "gallery-24": [
+  1500,
+  2000
+ ],
+ "gallery-24-sm": [
+  720,
+  960
+ ],
+ "gallery-25": [
+  1500,
+  1125
+ ],
+ "gallery-25-sm": [
+  720,
+  540
+ ],
+ "gallery-26": [
+  1500,
+  2401
+ ],
+ "gallery-26-sm": [
+  720,
+  1152
+ ],
+ "gallery-27": [
+  1500,
+  1072
+ ],
+ "gallery-27-sm": [
+  720,
+  515
+ ],
+ "gallery-28": [
+  1500,
+  2400
+ ],
+ "gallery-28-sm": [
+  720,
+  1152
+ ],
+ "gallery-29": [
+  1500,
+  2100
+ ],
+ "gallery-29-sm": [
+  720,
+  1008
+ ],
+ "gallery-30": [
+  1500,
+  1072
+ ],
+ "gallery-30-sm": [
+  720,
+  515
+ ],
+ "gallery-31": [
+  1500,
+  1125
+ ],
+ "gallery-31-sm": [
+  720,
+  540
+ ],
+ "gallery-32": [
+  1500,
+  1072
+ ],
+ "gallery-32-sm": [
+  720,
+  515
+ ],
+ "gallery-33": [
+  1500,
+  2000
+ ],
+ "gallery-33-sm": [
+  720,
+  960
+ ],
+ "gallery-34": [
+  1500,
+  2250
+ ],
+ "gallery-34-sm": [
+  720,
+  1080
+ ],
+ "gallery-35": [
+  1500,
+  937
+ ],
+ "gallery-35-sm": [
+  720,
+  450
+ ],
+ "legacy-shop/bear-the-chosen-one-custom-bear-pin-buttons-fun": [
+  800,
+  800
+ ],
+ "legacy-shop/bear-the-chosen-one-cute-womens-shirt-fun-gift-f": [
+  800,
+  800
+ ],
+ "legacy-shop/brunch-please-tipsy-smiles": [
+  800,
+  800
+ ],
+ "legacy-shop/bear-the-chosen-one-stylish-cropped-t-shirt-casu": [
+  800,
+  800
+ ],
+ "legacy-shop/bear-the-chosen-one-stylish-bear-graphic-tank-to": [
+  800,
+  800
+ ],
+ "legacy-shop/bear-the-chosen-one-cool-bear-graphic-racerback": [
+  800,
+  800
+ ],
+ "legacy-shop/brunch-please-dancing-women": [
+  800,
+  800
+ ],
+ "legacy-shop/bear-the-chosen-one-cool-bear-graphic-tee-cute-v": [
+  800,
+  800
+ ],
+ "legacy-shop/bear-the-chosen-one-hipster-bear-kiss-cut-sticke": [
+  800,
+  800
+ ],
+ "legacy-shop/copy-of-brunch-please-bear-the-chosen-one": [
+  800,
+  800
+ ]
+}

@@ -1,0 +1,11 @@
+TITLE: Building Tour — BRUNCH, PLEASE!
+DESC: 
+OG: http://static1.squarespace.com/static/6862ae3811ced51a84055922/t/6a022b9ae3981f0f6e8874ac/1778527130960/Copy+of+Pink+Bachelorette+Card+%2814+x+14+cm%29.png?format=1500w
+IMGS: []
+IFRAMES: ['https://my.matterport.com/show/?m=QKws6y2wWAm&wmode=opaque&ss=32&sr=-2.89,1.2frameborder=']
+VIDEOS:[]
+SCRIPTS:[]
+FORMS:[]
+TEXT:
+Click the play button to see the view from the party room entrance.
+Feel free to move around and explore the building!

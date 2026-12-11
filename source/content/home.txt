@@ -1,0 +1,263 @@
+TITLE: Home (old) — BRUNCH, PLEASE!
+DESC: 
+OG: http://static1.squarespace.com/static/6862ae3811ced51a84055922/t/6a022b9ae3981f0f6e8874ac/1778527130960/Copy+of+Pink+Bachelorette+Card+%2814+x+14+cm%29.png?format=1500w
+IMGS: [
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/38af5e24-21e7-43fe-9db4-df72b2f66e68/Pink+Bachelorette+Card+%2814+x+14+cm%29+%281920+x+1080+px%29.png",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263501140-3GH6DUSDRWDJ4AJBTK89/9bcc39957315955e00e83e22a3e10896",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263658045-5BECHJNBMQUTZOBHUWKH/22683306c015ff6d967459d0bdfa31e7",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263647864-1KQLDQVRGKG9IRJT8A51/c9eb410fd6d52f9494dccd6aaedfd5e0",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263501140-3GH6DUSDRWDJ4AJBTK89/9bcc39957315955e00e83e22a3e10896",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263658045-5BECHJNBMQUTZOBHUWKH/22683306c015ff6d967459d0bdfa31e7",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263647864-1KQLDQVRGKG9IRJT8A51/c9eb410fd6d52f9494dccd6aaedfd5e0",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263501140-3GH6DUSDRWDJ4AJBTK89/9bcc39957315955e00e83e22a3e10896",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263658045-5BECHJNBMQUTZOBHUWKH/22683306c015ff6d967459d0bdfa31e7",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263647864-1KQLDQVRGKG9IRJT8A51/c9eb410fd6d52f9494dccd6aaedfd5e0",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263501140-3GH6DUSDRWDJ4AJBTK89/9bcc39957315955e00e83e22a3e10896",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263658045-5BECHJNBMQUTZOBHUWKH/22683306c015ff6d967459d0bdfa31e7",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263647864-1KQLDQVRGKG9IRJT8A51/c9eb410fd6d52f9494dccd6aaedfd5e0",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263501140-3GH6DUSDRWDJ4AJBTK89/9bcc39957315955e00e83e22a3e10896",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263658045-5BECHJNBMQUTZOBHUWKH/22683306c015ff6d967459d0bdfa31e7",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263647864-1KQLDQVRGKG9IRJT8A51/c9eb410fd6d52f9494dccd6aaedfd5e0",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263647864-1KQLDQVRGKG9IRJT8A51/c9eb410fd6d52f9494dccd6aaedfd5e0",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263658045-5BECHJNBMQUTZOBHUWKH/22683306c015ff6d967459d0bdfa31e7",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263501140-3GH6DUSDRWDJ4AJBTK89/9bcc39957315955e00e83e22a3e10896",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263501140-3GH6DUSDRWDJ4AJBTK89/9bcc39957315955e00e83e22a3e10896",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095393859-CR1AAO0E4TKWIABFOB73/c2490bfb7ed8489397da42c86a47c9d1",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095415390-0DUR52PEP76DF2UXNZHP/748879c4918a5db184dfde737f9d8978",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095424693-7PWTH0JF79AWYGHPCBQW/f9d8bd1fe3d7040eb1579ae735e8fa6d",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095404163-HOY5RRGL0P2J8U0CTKZN/c296bf08ef32e825fa6f323a4c3dbd82",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095393859-CR1AAO0E4TKWIABFOB73/c2490bfb7ed8489397da42c86a47c9d1",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095415390-0DUR52PEP76DF2UXNZHP/748879c4918a5db184dfde737f9d8978",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095424693-7PWTH0JF79AWYGHPCBQW/f9d8bd1fe3d7040eb1579ae735e8fa6d",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095404163-HOY5RRGL0P2J8U0CTKZN/c296bf08ef32e825fa6f323a4c3dbd82",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095393859-CR1AAO0E4TKWIABFOB73/c2490bfb7ed8489397da42c86a47c9d1",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095415390-0DUR52PEP76DF2UXNZHP/748879c4918a5db184dfde737f9d8978",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095424693-7PWTH0JF79AWYGHPCBQW/f9d8bd1fe3d7040eb1579ae735e8fa6d",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095404163-HOY5RRGL0P2J8U0CTKZN/c296bf08ef32e825fa6f323a4c3dbd82",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095393859-CR1AAO0E4TKWIABFOB73/c2490bfb7ed8489397da42c86a47c9d1",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095415390-0DUR52PEP76DF2UXNZHP/748879c4918a5db184dfde737f9d8978",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095424693-7PWTH0JF79AWYGHPCBQW/f9d8bd1fe3d7040eb1579ae735e8fa6d",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095404163-HOY5RRGL0P2J8U0CTKZN/c296bf08ef32e825fa6f323a4c3dbd82",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095393859-CR1AAO0E4TKWIABFOB73/c2490bfb7ed8489397da42c86a47c9d1",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095415390-0DUR52PEP76DF2UXNZHP/748879c4918a5db184dfde737f9d8978",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095424693-7PWTH0JF79AWYGHPCBQW/f9d8bd1fe3d7040eb1579ae735e8fa6d",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095404163-HOY5RRGL0P2J8U0CTKZN/c296bf08ef32e825fa6f323a4c3dbd82",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095415390-0DUR52PEP76DF2UXNZHP/748879c4918a5db184dfde737f9d8978",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095424693-7PWTH0JF79AWYGHPCBQW/f9d8bd1fe3d7040eb1579ae735e8fa6d",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095404163-HOY5RRGL0P2J8U0CTKZN/c296bf08ef32e825fa6f323a4c3dbd82",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095393859-CR1AAO0E4TKWIABFOB73/c2490bfb7ed8489397da42c86a47c9d1",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1763095393859-CR1AAO0E4TKWIABFOB73/c2490bfb7ed8489397da42c86a47c9d1",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263362207-PSGS6CPPTKP58LK0GDEO/a43532b22e4a377e28fa20eb5e98a8cc",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263372392-BGWK3Z2BRHXU57MPZ4UE/f7b97ee36f362474d2f0beaf3f4793d6",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263393138-QHLU5EILY6PV5C9TL8VR/b6dbe16c43c4e9f9245f6a41bc0b8cd6",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/1756263362207-PSGS6CPPTKP58LK0GDEO/a43532b22e4a377e28fa20eb5e98a8cc",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/38af5e24-21e7-43fe-9db4-df72b2f66e68/Pink+Bachelorette+Card+%2814+x+14+cm%29+%281920+x+1080+px%29.png",
+"https://images.squarespace-cdn.com/content/v1/6862ae3811ced51a84055922/95c3f792-bd2d-46e6-9b8e-31e3dd7240cc/P1311580.JPG"
+]
+IFRAMES: []
+VIDEOS:[]
+SCRIPTS:['https://www.googletagmanager.com/gtag/js?id=G-3HJL2YDLGH', 'https://cdn.tickettailor.com/js/widgets/min/widget.js', 'https://cdn.eztexting.com/assets/signup-forms/signup-forms-validation.min.js']
+FORMS:[(None, None), ('https://widgy-lb.prd.cfire.io/EZ/widget/subscribe', None)]
+TEXT:
+READ ME
+Tips, Tricks, and Definitions
+Coming with a large group?
+Make sure all tickets are purchased under the same name so we can seat you together.
+How’s the Party Room Seating?
+Want to see what the
+Party Room is?
+Click here to check it out!
+What does “Waitlist” mean?
+Waitlist = Sold Out. If additional tickets become available, we’ll email everyone on the waitlist.
+Keep missing tickets?
+Scroll down to join our
+text blast list
+and be the first to know when new dates drop.
+Click here to buy tickets
+Sell tickets online with Ticket Tailor
+Brunch Please Dancing Women Tee
+$27.99
+S
+M
+L
+XL
+2XL
+3XL
+Width, in
+18.25
+20.25
+22.00
+24.00
+26.00
+27.75
+Length, in
+26.62
+28.00
+29.37
+30.75
+31.62
+32.50
+Sleeve length from center back, in
+16.25
+17.75
+19.00
+20.50
+21.75
+23.25
+Size tolerance, in
+1.50
+1.50
+1.50
+1.50
+1.50
+1.50
+Comfort Colors introduces the “Comfort Colors 1717” garment-dyed t-shirt; a fully customizable tee made 100% with ring-spun cotton. The soft-washed, garment-dyed fabric brings extra coziness to your wardrobe while the relaxed fit makes it an excellent daily choice. The double-needle stitching throughout the tee makes it highly durable while the lack of side-seams helps the shirt retain its tubular shape. Discover all 58 colors in our Comfort Colors 1717 color charts below.
+.: The Comfort Colors 1717 tee is made with medium fabric (6.1 oz/yd² (206.8 g/m²)) consisting of high quality, 100% ring-spun US cotton for long-lasting comfort.
+.: The relaxed fit keeps the wearer comfy in both casual and semi-formal settings while the crew neckline delivers that classic, neat style which makes it perfect for accessorizing.
+.: The pre-shrunk fabric ensures a consistently great fit. Check all available sizes in our Comfort Colors 1717 size chart.
+.: All Comfort Colors 1717 shirts feature pre-shrunk cotton for size retention and a signature sewn-in twill label.
+.: Made using 100% US cotton that is ethically grown and harvested. Gildan is also a proud member of the US Cotton Trust Protocol ensuring ethical and sustainable means of production.
+.: Available in 58 colors. Check all available colors in our Comfort Colors 1717 color charts
+Color:
+Select Color
+White
+Crunchberry
+Blossom
+Size:
+Select Size
+S
+M
+L
+XL
+2XL
+3XL
+Add to cart
+MERCH
+Copy of Brunch Please Bear: The Chosen One
+$27.99
+S
+M
+L
+XL
+2XL
+3XL
+Width, in
+18.25
+20.25
+22.00
+24.00
+26.00
+27.75
+Length, in
+26.62
+28.00
+29.37
+30.75
+31.62
+32.50
+Sleeve length from center back, in
+16.25
+17.75
+19.00
+20.50
+21.75
+23.25
+Size tolerance, in
+1.50
+1.50
+1.50
+1.50
+1.50
+1.50
+Comfort Colors introduces the “Comfort Colors 1717” garment-dyed t-shirt; a fully customizable tee made 100% with ring-spun cotton. The soft-washed, garment-dyed fabric brings extra coziness to your wardrobe while the relaxed fit makes it an excellent daily choice. The double-needle stitching throughout the tee makes it highly durable while the lack of side-seams helps the shirt retain its tubular shape. Discover all 58 colors in our Comfort Colors 1717 color charts below.
+.: The Comfort Colors 1717 tee is made with medium fabric (6.1 oz/yd² (206.8 g/m²)) consisting of high quality, 100% ring-spun US cotton for long-lasting comfort.
+.: The relaxed fit keeps the wearer comfy in both casual and semi-formal settings while the crew neckline delivers that classic, neat style which makes it perfect for accessorizing.
+.: The pre-shrunk fabric ensures a consistently great fit. Check all available sizes in our Comfort Colors 1717 size chart.
+.: All Comfort Colors 1717 shirts feature pre-shrunk cotton for size retention and a signature sewn-in twill label.
+.: Made using 100% US cotton that is ethically grown and harvested. Gildan is also a proud member of the US Cotton Trust Protocol ensuring ethical and sustainable means of production.
+.: Available in 58 colors. Check all available colors in our Comfort Colors 1717 color charts
+Color:
+Select Color
+White
+Bay
+Blossom
+Ivory
+Size:
+Select Size
+S
+M
+L
+XL
+2XL
+3XL
+Add to cart
+Bear: The Chosen One Button
+from $3.49
+1.25"
+2.25"
+3"
+Diameter, in
+1.25
+2.25
+2.99
+Thickness, in
+0.16
+0.16
+0.16
+Add a pop of personality to your bag, jacket, or hat with these vibrant Custom Pin Buttons. Each button radiates a playful and fun atmosphere, perfect for expressing your unique style. These pins are not just accessories; they're conversation starters that can enhance your everyday look. Ideal for teens, young adults, and anyone who loves to showcase their creativity, these buttons make thoughtful gifts for birthdays, holidays, or just because! Whether you're celebrating a friend’s achievement, gearing up for a festive event, or simply enjoying a casual day out, these Custom Pin Buttons will perfectly complement your occasion and add a touch of flair to your outfit.
+Product features
+- Glossy Finish: Full color decoration on one side with a glossy finish.
+- Safety Pin Backing: Durable steel safety pin attached for secure fastening.
+- Vibrant Colors: Bright and crisp colors using the latest printing techniques.
+- Materials: Crafted from metal with a protective mylar face.
+- Available in 3 Sizes: Choose the perfect size to match your style.
+Care instructions
+- Wipe the dust or any dirt off gently with a clean, dry cloth.
+Size:
+Select Size
+1.25"
+2.25"
+3"
+Add to cart
+Shop Now
+BRUNCH,
+PLEASE!
+It’s not just brunch. It’s a full-blown singalong party in the heart of Ohio. Mimosas flowing. Avocado toast and hash bowls covering tables. A room full of voices belting out every word to the throwbacks that defined generations. From Beyoncé to Blink-182, this is your chance to eat, drink, and scream-sing with your favorite people.
+BRUNCH, PLEASE! has become a destination, with people traveling from not only across Ohio, but across the country to experience it.
+Tickets sell out fast, so grab your crew, book your table, and come see why everyone’s calling it the most fun brunch in the Midwest.
+EVENTS
+BRUNCH, PLEASE!
+Our high-energy, ticketed singalong brunch has quickly become a phenomenon.
+Guests enjoy all the throwbacks, with mimosas and brunch-style shots, and a full-on scream-singing experience to throwback anthems.
+The event attracts groups from all over the state (and beyond) who come to celebrate birthdays, bachelorettes, and just about anything worth raising a glass for.
+It’s positioned not just as brunch but as a safe destination experience — part concert, part party, part community gathering.
+BEAR, PLEASE!
+A nightlife spin-off of the Brunch, Please! brand, leaning into a late-night dance-party vibe.
+Where Brunch, Please! is all about daylight energy and communal singing, Bear, Please! shifts the mood to a club-style atmosphere with big beats, nonstop dancing, and a safe, celebratory environment that keeps the same core audience engaged after dark.
+It’s built to extend the brand’s momentum into evenings, creating another reason for people to travel and stay in Marion for the weekend.
+COMING SOON
+Newsletter Block
+This newsletter signup form needs a storage option. Edit the block and enter a storage location via the
+Storage
+tab.
+BIGGEST SINGALONG DANCE PARTY EVER
+We’re doing this thing. 2,000 women singing at the top of their lungs. Sign up to be notified of all the details once they drop!
+First Name
+Last Name
+Email Address
+Sign Up
+We respect your privacy.
+Thank you!
+Join our text blast
+JOIN THE INNER CIRCLE
+Be the first to know when new dates drop (they always sell out fast).No spam, just the good stuff.
+Phone Number*
+Email Address
+By checking this box, you agree to receive text messages from Bucci's Italian Scratch Kitchen.
+        Recurring messages subscription. Message and data rates may apply.
+        Reply HELP for help and STOP to opt out.
+Sign Up
+Thank you for submitting
+SMS sharing disclosure: No mobile information will be shared with third parties/affiliates for marketing/promotional purposes at anytime.
+Powered by
+EZ Texting
