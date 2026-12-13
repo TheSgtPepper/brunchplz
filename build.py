@@ -37,6 +37,7 @@ SOCIAL = [('Instagram', 'https://www.instagram.com/brunch.plz/'),
 FAMILY = [("Bucci's Italian", 'https://www.buccisitalian.com'),
           ('SANTA, PLEASE!', 'https://www.santaplz.com'),
           ('The Brunch House', 'https://www.staybrunch.com'),
+          ('Passenger & Rail Co.', 'https://www.passengerandrail.com/'),
           ('The Brickyard on Main', 'https://brickyardonmain.com/'),
           ('Urban501', 'https://urban501.com/')]
 NAV = [('Tickets', '/tickets/'), ('Menu', '/menu/'), ('Merch', '/shop/'), ('FAQ', '/faqs/'),
@@ -51,6 +52,106 @@ HASH2NAME = {'ede49fe9be': 'logo.png', 'e5960a1c7a': 'hero-crowd.jpg', '447b165d
 URL2LOCAL = {RAWMAP[h]['url']: n for h, n in HASH2NAME.items()}
 for n in ['abc', 'fox', 'co-100']:
     URL2LOCAL['https://thesgtpepper.github.io/brunchplz-events/assets/logos/%s.svg' % n] = 'logo-%s.svg' % n
+
+
+# ---------------------------------------------------------------- GEO/AEO (Dec 13, 2026)
+import datetime, urllib.request
+AI_BOTS = ['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot',
+           'Claude-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Bingbot', 'Amazonbot']
+PROD_URL = 'https://www.brunchplz.com'   # facts in llms.txt / @id always point at the real domain
+ADDR_LD = {"@type": "PostalAddress", "streetAddress": "320 W. Center St.", "addressLocality": "Marion",
+           "addressRegion": "OH", "postalCode": "43302", "addressCountry": "US"}
+VENUE_LD = {"@type": "Place", "name": "Bucci’s Italian Scratch Kitchen", "address": ADDR_LD, "url": "https://www.buccisitalian.com/"}
+ORG_LD = {"@context": "https://schema.org", "@type": "Organization", "@id": PROD_URL + "/#org", "name": "BRUNCH, PLEASE!",
+          "url": PROD_URL + "/", "logo": SITE_URL + "/assets/img/logo.png", "email": EMAIL, "telephone": PHONE,
+          "description": "A ticketed, mimosa-fueled throwback singalong brunch at Bucci’s in Marion, Ohio, every Saturday and Sunday at 10 AM. From the team behind BRUNCH, PLEASE!: " + PROOF + ".",
+          "address": ADDR_LD, "sameAs": [x[1] for x in SOCIAL]}
+CACHE = os.path.join(SRC, 'events_cache.json')
+
+
+def upcoming_events():
+    """Ticket Tailor feed (brunchplz-events/events.json) -> upcoming BRUNCH, PLEASE! dates, rendered at build time."""
+    data = None
+    try:
+        data = json.load(urllib.request.urlopen(EVENTS_FEED, timeout=20))
+        json.dump(data, open(CACHE, 'w'), indent=1)
+    except Exception as e:
+        print('events feed unavailable (%s); using cache' % e)
+        if os.path.exists(CACHE):
+            data = json.load(open(CACHE))
+    today = datetime.date.today().isoformat()
+    evs = [e for e in (data or {}).get('events', []) if e.get('date', '') >= today and e.get('start_iso')]
+    return sorted(evs, key=lambda e: e['start_iso'])
+
+
+def event_ld(e):
+    start = e['start_iso']; end = start[:11] + '14:00:00' + start[19:]
+    d = {"@context": "https://schema.org", "@type": "Event", "name": e.get('name') or 'BRUNCH, PLEASE!',
+         "startDate": start, "endDate": end, "eventStatus": "https://schema.org/EventScheduled",
+         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": VENUE_LD,
+         "image": [SITE_URL + '/assets/img/pink-banner.jpg'],
+         "description": "Mimosa-fueled throwback singalong brunch at Bucci’s in Marion, Ohio. Doors at 10 AM, wraps at 2 PM. Ticket covers admission and entertainment; food and drinks are purchased at brunch.",
+         "organizer": {"@type": "Organization", "@id": PROD_URL + "/#org", "name": "BRUNCH, PLEASE!", "url": PROD_URL + "/"}}
+    if e.get('url'):
+        o = {"@type": "Offer", "url": e['url'], "priceCurrency": "USD",
+             "availability": "https://schema.org/SoldOut" if e.get('sold_out') else "https://schema.org/InStock"}
+        if e.get('from_price') is not None: o["price"] = "%.2f" % float(e['from_price'])
+        d["offers"] = o
+    return d
+
+
+def dates_html(evs):
+    if not evs:
+        return ''
+    li = ''.join('<li><a href="%s" target="_blank" rel="noopener">%s · 10 AM–2 PM</a><span>%s</span></li>' % (
+        esc(e.get('url') or u('/tickets/')), esc(e.get('label', e['date']).replace(' 10:00 AM', '')),
+        'Sold out · join the waitlist' if e.get('sold_out') else ('Tickets from $%.0f' % e['from_price'] if e.get('from_price') else 'Tickets available'))
+        for e in evs)
+    return ('<section class="bpx-sec bpx-upd" aria-labelledby="upd-h"><div class="bpx-w"><p class="bpx-kick">Upcoming dates</p>'
+            '<h2 id="upd-h">Every Saturday &amp; Sunday <em>at 10 AM</em></h2><ul class="bpx-dates">%s</ul>'
+            '<p class="bpx-note">At Bucci’s, 320 W. Center St., Marion, OH 43302. New dates drop often, so <a href="%s">join the list</a> for first dibs.</p></div></section>'
+            '<style>.bpx-dates{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}.bpx-dates li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:14px 18px;border-radius:14px;background:rgba(255,31,142,.08);font-weight:600}.bpx-dates a{text-decoration:underline}</style>'
+            % (li, u('/list/')))
+
+
+def llms_txt(evs):
+    dl = '\n'.join('- %s, 10 AM–2 PM: %s (%s)' % (e.get('label', e['date']).replace(' 10:00 AM', ''), 'sold out' if e.get('sold_out') else 'tickets available', e.get('url', '')) for e in evs[:12])
+    return f"""# BRUNCH, PLEASE!
+
+> A ticketed, mimosa-fueled throwback singalong brunch at Bucci’s Italian Scratch Kitchen in downtown Marion, Ohio, every Saturday and Sunday at 10 AM. From the team behind BRUNCH, PLEASE!: {PROOF}.
+
+## Essentials
+- Where: Bucci’s Italian Scratch Kitchen, {ADDRESS}, USA (free on-site parking; wheelchair ramps and ADA restrooms)
+- When: Saturdays and Sundays; doors open at 10 AM, wraps up at 2 PM
+- Tickets: {PROD_URL}/tickets/ (all sales final; tickets are transferable). Food and drinks are purchased at brunch.
+- Seating: tables are assigned; buy your group's tickets under one name to sit together
+- Age: marketed as 21+ (email for exceptions)
+- Contact: {EMAIL} · {PHONE}
+
+## Upcoming dates (as of the last site build)
+{dl or '- See ' + PROD_URL + '/tickets/'}
+
+## Key pages
+- [Tickets]({PROD_URL}/tickets/)
+- [Menu]({PROD_URL}/menu/)
+- [FAQs]({PROD_URL}/faqs/)
+- [Plan your visit]({PROD_URL}/plan-your-visit/)
+- [Join the list]({PROD_URL}/list/)
+
+## Sister brands (same team, Marion, Ohio)
+- [Bucci’s Italian Scratch Kitchen](https://www.buccisitalian.com/): scratch-made Italian restaurant, home of BRUNCH, PLEASE!
+- [The Brunch House](https://www.staybrunch.com/): rooms a 30-second walk from brunch; book direct at https://book.staybrunch.com/
+- [Passenger & Rail Co.](https://www.passengerandrail.com/): music, spirits and games in the 1928 trolley station
+- [SANTA, PLEASE!](https://www.santaplz.com/): kids’ Christmas mission. Sundays through Dec 20, 2026 at 3 PM and 5 PM, plus Monday, Dec 21, 2026 at 4 PM and 6 PM
+- [The Brickyard on Main](https://brickyardonmain.com/) and [Urban501](https://urban501.com/): wedding and event venues
+"""
+
+
+def robots_txt():
+    if not LIVE_MODE:
+        return 'User-agent: *\nDisallow: /\n'
+    return ('User-agent: *\nAllow: /\n\n# AI search and assistant crawlers: welcome\n' + ''.join('User-agent: %s\n' % b for b in AI_BOTS)
+            + 'Allow: /\n\nSitemap: %s/sitemap.xml\n' % SITE_URL)
 
 
 def u(path):
@@ -195,9 +296,14 @@ def footer():
 '''
 
 
-def page(path, title, desc, body, og='pink-banner', extra_head='', body_cls=''):
+SC = '<' + '/script>'
+
+
+def page(path, title, desc, body, og='pink-banner', extra_head='', body_cls='', extra_ld=()):
+    extra_head += ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + SC + '\n' for x in extra_ld)
     out = head(title, desc, path, og, extra_head) + '<body class="%s">\n' % body_cls + header(path) + \
         '<main id="main">\n' + body + '\n</main>\n' + footer() + '</body>\n</html>\n'
+    assert 'scream-sing' not in out.lower() and 'world famous' not in out.lower(), path
     d = os.path.join(OUT, path.strip('/'))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, 'index.html'), 'w').write(out)
@@ -259,10 +365,12 @@ def build_home():
     root.find('section', id='bpzh-faq').insert_before(strip)
     faq = root.find('section', id='bpzh-faq')
     body = str(soup)
+    body = body.replace('Sundays, Nov 29 – Dec 20 · 3 PM &amp; 5 PM · $25 per person · under 2 free', 'Sundays through Dec 20 · 3 PM &amp; 5 PM · New date: Mon, Dec 21 · 4 PM &amp; 6 PM · $25 per person · under 2 free')
+    body = body.replace('slightly tipsy adults scream-singing.', 'slightly tipsy adults belting out every word.')
     page('/', 'BRUNCH, PLEASE! | Sing-along brunch in Marion, Ohio',
-         'Mimosas, avocado toast and scream-singing throwbacks from Beyoncé to Blink-182. ' + PROOF + '. Grab your crew and book a table in Marion, Ohio!',
+         'Mimosas, avocado toast and a full-room throwback singalong from Beyoncé to Blink-182. ' + PROOF + '. Grab your crew and book a table in Marion, Ohio!',
          body, extra_head=f'<link rel="preload" as="image" href="{u("/assets/img/hero-crowd.webp")}" type="image/webp" fetchpriority="high">\n',
-         body_cls='home')
+         body_cls='home', extra_ld=[ORG_LD] + [event_ld(e) for e in EVENTS[:6]])
 
 
 def build_tickets():
@@ -276,7 +384,7 @@ def build_tickets():
 </div><p class="bpx-note">Questions about tickets? Check the <a href="{u('/faqs/')}">FAQs</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>'''
     page('/tickets/', 'Brunch Tickets | BRUNCH, PLEASE!',
          'Pick your date and grab tickets for BRUNCH, PLEASE! in Marion, Ohio. Dates sell out weeks ahead.',
-         '<div class="bpx-wrap-light">' + blk + '</div>' + tips)
+         dates_html(EVENTS) + '<div class="bpx-wrap-light">' + blk + '</div>' + tips, extra_ld=[event_ld(e) for e in EVENTS])
 
 
 def build_menu():
@@ -309,7 +417,7 @@ FAQ = [
         ('Is food included with my ticket?', 'Nope! Your ticket covers admission, entertainment, sunglasses, an inflatable microphone, and 99 new best friends. Food and drink are available for purchase.'),
         ('Are there vegan/vegetarian/gluten-free options?', 'Yes! Here’s a <a href="%s">link to our menu</a>.' % u('/menu/'))]),
     ('What to Expect', [
-        ('Is this kid-friendly?', 'You’ll most likely be surrounded by enthusiastic, slightly tipsy adults scream-singing “My Neck, My Back” and “Back That Azz Up.” We market this as a 21+ event, but we’ve been known to make exceptions — just email us and we’ll make the call.'),
+        ('Is this kid-friendly?', 'You’ll most likely be surrounded by enthusiastic, slightly tipsy adults belting out “My Neck, My Back” and “Back That Azz Up.” We market this as a 21+ event, but we’ve been known to make exceptions — just email us and we’ll make the call.'),
         ('What should I wear?', 'The world is your oyster. Dress comfy, dress cute, dress ready to dance on a chair — your call.'),
         ('Are men allowed?', 'Allowed? Yes. Encouraged? Sure, if they’re the type who can let loose and sing along with everyone else. Some events have zero men, some have a handful who came with their partners. All are welcome as long as they respect this as a safe space for women to let loose.')]),
     ('Changes & Communication', [
@@ -328,7 +436,7 @@ def build_faqs():
         items = ''.join('<details class="bpx-q"><summary>%s</summary><div>%s</div></details>' % (q, a) for q, a in qs)
         groups += '<div class="bpx-fg"><h2>%s</h2>%s</div>' % (esc(cat), items)
         ld += [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub('<[^>]+>', '', a)}} for q, a in qs]
-    body = page_hero('Got questions?', 'FAQ', 'Everything you need to know before you scream-sing at 10 AM.',
+    body = page_hero('Got questions?', 'FAQ', 'Everything you need to know before you sing along at 10 AM.',
                      cta=[('Get tickets', u('/tickets/')), ('Email us', 'mailto:' + EMAIL)]) + \
         f'''<section class="bpx-sec"><div class="bpx-w bpx-faqgrid"><div class="bpx-faqside">{pic('besties-straws', 'Two friends in sunglasses sipping drinks at BRUNCH, PLEASE!', cls='bpx-round')}
 <p class="bpx-note">Still wondering? <a href="{u('/contact/')}">Send us a note</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div><div>{groups}</div></div></section>'''
@@ -361,7 +469,7 @@ def build_sponsor():
                      cta=[('Let’s talk', '#sponsor-form')]) + f'''
 <section class="bpx-sec"><div class="bpx-w bpx-two">
 <div class="bpx-copy"><p class="bpx-kick">More than just brunch.</p><h2>It’s a cultural <em>moment.</em></h2>
-<p>Hundreds of women (and a few brave men) pack the house every weekend for mimosas, avocado toast, and scream-singing throwback anthems. We sell out every single week. Months in advance. With guests flying in from out of state just to join the party.</p>
+<p>Hundreds of women (and a few brave men) pack the house every weekend for mimosas, avocado toast, and belting out throwback anthems. We sell out every single week. Months in advance. With guests flying in from out of state just to join the party.</p>
 <p>Partner with us and put your brand in the middle of the action. In every photo, every tag, every memory.</p>
 <div class="bpx-stats3"><div><b>15,000+</b><span>Guests</span></div><div><b>47</b><span>States</span></div><div><b>5</b><span>Countries</span></div></div>
 {pic('gallery-12-sm', 'Guests dancing at BRUNCH, PLEASE!', cls='bpx-round')}</div>
@@ -476,7 +584,9 @@ def write_static():
         urls = ''.join('<url><loc>%s%s</loc></url>' % (SITE_URL, p) for p in PAGES if p != '/brunchlabs/')
         open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
             '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n' % urls)
-        open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' % SITE_URL)
+        pass
+    open(os.path.join(OUT, 'robots.txt'), 'w').write(robots_txt())
+    open(os.path.join(OUT, 'llms.txt'), 'w').write(llms_txt(EVENTS))
 
 
 PAGES, REDIRECTS = [], []
@@ -486,6 +596,7 @@ if __name__ == '__main__':
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
+    EVENTS = upcoming_events()
     build_home(); build_tickets(); build_menu(); build_list(); build_faqs(); build_contact(); build_sponsor()
     build_gallery(); build_tour(); build_labs(); build_plan(); build_privacy(); build_shop(); build_404()
     # every other live Squarespace slug -> its new home
