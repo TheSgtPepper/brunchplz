@@ -28,6 +28,7 @@ MERCH_FEED = 'https://thesgtpepper.github.io/brunchplz-events/merch.json'
 STORE = 'https://tickets.brunchplz.com/events/brickyardonmain/store'
 NOTE_FORM = '263078066978069'   # Jotform "send us a note" (same form as the homepage contact section)
 PROOF = '15,000+ guests from 47 states and 5 countries'
+PROOF_W = '15,000+ women from 47 states and 5 countries'
 EMAIL, PHONE, PHONE_TEL = 'hello@brunchplz.com', '740-661-0042', '+17406610042'
 ADDRESS = '320 W. Center St., Marion, OH 43302'
 MAPS = 'https://www.google.com/maps/search/?api=1&query=Bucci%27s+Italian+Scratch+Kitchen+Marion+OH'
@@ -136,13 +137,15 @@ def llms_txt(evs):
 - [Menu]({PROD_URL}/menu/)
 - [FAQs]({PROD_URL}/faqs/)
 - [Plan your visit]({PROD_URL}/plan-your-visit/)
+- [Things to do while in town]({PROD_URL}/things-to-do/): Marion, Ohio weekend guide
+- [Our story]({PROD_URL}/#our-story)
 - [Join the list]({PROD_URL}/list/)
 
 ## Sister brands (same team, Marion, Ohio)
 - [Bucci’s Italian Scratch Kitchen](https://www.buccisitalian.com/): scratch-made Italian restaurant, home of BRUNCH, PLEASE!
 - [The Brunch House](https://www.staybrunch.com/): rooms a 30-second walk from brunch; book direct at https://book.staybrunch.com/
 - [Passenger & Rail Co.](https://www.passengerandrail.com/): music, spirits and games in the 1928 trolley station
-- [SANTA, PLEASE!](https://www.santaplz.com/): kids’ Christmas mission. Sundays through Dec 20, 2026 at 3 PM and 5 PM, plus Monday, Dec 21, 2026 at 4 PM and 6 PM
+- [SANTA, PLEASE!](https://www.santaplz.com/): the annual kids’ Christmas mission at Passenger & Rail Co. The 2026 season has wrapped; watch santaplz.com for 2027
 - [The Brickyard on Main](https://brickyardonmain.com/) and [Urban501](https://urban501.com/): wedding and event venues
 """
 
@@ -253,7 +256,7 @@ def head(title, desc, path, og='pink-banner', extra=''):
 def header(path):
     links = ''.join('<a href="%s"%s>%s</a>' % (u(p), ' aria-current="page"' if path == p else '', t) for t, p in NAV)
     dl = ''.join('<a href="%s"%s>%s</a>' % (u(p), ' aria-current="page"' if path == p else '', t) for t, p in
-                 [('Home', '/')] + NAV + [('Photos', '/photo-gallery/'), ('Plan your visit', '/plan-your-visit/'),
+                 [('Home', '/')] + NAV + [('Photos', '/photo-gallery/'), ('Plan your visit', '/plan-your-visit/'), ('Things to do', '/things-to-do/'),
                                           ('Join the list', '/list/')])
     soc = ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (h, t) for t, h in SOCIAL)
     return f'''<a class="bpx-skip" href="#main">Skip to content</a>
@@ -273,7 +276,7 @@ def footer():
     fam = ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (h, t) for t, h in FAMILY)
     exp = ''.join('<a href="%s">%s</a>' % (u(p), t) for t, p in
                   [('Tickets', '/tickets/'), ('Menu', '/menu/'), ('Merch', '/shop/'), ('FAQs', '/faqs/'),
-                   ('Photos', '/photo-gallery/'), ('Plan your visit', '/plan-your-visit/'),
+                   ('Photos', '/photo-gallery/'), ('Plan your visit', '/plan-your-visit/'), ('Things to do', '/things-to-do/'),
                    ('Building tour', '/building-tour/'), ('Join the list', '/list/'), ('Sponsor', '/contact-6/'),
                    ('Contact', '/contact/')])
     chat = localize(block('chat_widget.html'))
@@ -364,6 +367,15 @@ def build_home():
 <div class="bpx-stw"><a class="pill pink" href="{u('/photo-gallery/')}">See the photo gallery</a></div></section>''', 'html.parser')
     root.find('section', id='bpzh-faq').insert_before(strip)
     faq = root.find('section', id='bpzh-faq')
+    # Dec 24, 2026: swap the holiday family block (SANTA Dec dates, Christmas Bar) for other events + venues
+    fam = root.find(id='fam-bp')
+    fam_sec = fam if fam.name == 'section' else fam.find_parent('section')
+    fam_sec.replace_with(BeautifulSoup(home_events_venues(), 'html.parser'))
+    # story after the photo strip
+    root.find('section', class_='bpx-strip').insert_after(BeautifulSoup(home_story(), 'html.parser'))
+    wk = root.find('section', class_='wk')
+    if wk is not None:
+        wk.append(BeautifulSoup('<div class="bpx-wklink"><a class="pill pink" href="%s">Things to do while in town →</a></div>' % u('/things-to-do/'), 'html.parser'))
     body = str(soup)
     body = body.replace('Sundays, Nov 29 – Dec 20 · 3 PM &amp; 5 PM · $25 per person · under 2 free', 'Sundays through Dec 20 · 3 PM &amp; 5 PM · New date: Mon, Dec 21 · 4 PM &amp; 6 PM · $25 per person · under 2 free')
     body = body.replace('slightly tipsy adults scream-singing.', 'slightly tipsy adults belting out every word.')
@@ -527,9 +539,177 @@ def build_plan():
 <div class="bpx-card bpx-cimg">{pic('buccis-dining', 'Dinner with friends at Bucci’s Italian Scratch Kitchen')}<p class="bpx-tag">Dinner</p><h3>Bucci’s Italian Scratch Kitchen</h3><p>Marion’s home for scratch-made Italian — freshly made pastas, signature pizzas, and chef-driven specials. 320 W. Center Street, right where you brunch.</p><a class="bpx-pill" href="https://www.buccisitalian.com" target="_blank" rel="noopener">Visit Bucci’s</a></div>
 <div class="bpx-card bpx-cimg">{pic('gallery-20-sm', 'BRUNCH, PLEASE! guests singing along')}<p class="bpx-tag">The main event</p><h3>BRUNCH, PLEASE!</h3><p>Doors open promptly at 10. We wrap up at 2. Plenty of free parking on-site.</p><a class="bpx-pill" href="{u('/tickets/')}">Get tickets</a></div>
 </div>
-<h2 class="bpx-h2">Shop local</h2><div class="bpx-cards2">{cards}</div></div></section>'''
+<h2 class="bpx-h2">Shop local</h2><div class="bpx-cards2">{cards}</div>
+<p class="bpx-note bpx-morelink">Want more ideas for the weekend? See our guide to <a href="{u('/things-to-do/')}">things to do while in town →</a></p></div></section>'''
     page('/plan-your-visit/', 'Plan Your Visit | BRUNCH, PLEASE!', 'Eat, drink, shop and explore downtown Marion. All walkable, all local, all worth it.',
          body, og='marion-aerial')
+
+
+
+# ---------------------------------------------------------------- Dec 24, 2026 preview updates (Alex's 5 changes)
+# SANTA, PLEASE! 2026 is over: no dated promo. Other events, venues, story, and a Marion guide.
+UTM = '?utm_source=brunchplz&amp;utm_medium=website&amp;utm_campaign=family_crosspromo'
+
+
+def ext_link(href, text, cls):
+    return '<a class="%s" href="%s" target="_blank" rel="noopener">%s</a>' % (cls, href, text)
+
+
+def home_events_venues():
+    """Replaces the old holiday 'family' block (SANTA Dec dates + Christmas Bar) on the homepage."""
+    events = [
+        ('Evening · singalong nightclub', 'BEAR, PLEASE!', 'gallery-11',
+         'Guests dancing under purple lights at a BRUNCH, PLEASE! event',
+         'BRUNCH, PLEASE!, after dark. BEAR, PLEASE! turns the night into a singalong nightclub: a DJ and host, big beats, and nonstop dancing with the same crowd that fills brunch. Pizza from Bucci’s is included with your ticket, plus a photo booth and party favors. Sing loud, dance hard, and still be home by 10.',
+         'Evenings, 6–10 PM · took a break for the rest of 2026 · more in 2027',
+         '<a class="fam-btn" href="%s">Hear about 2027 dates</a>' % u('/list/')),
+        ('Live show · Marion Palace Theatre', 'BIGGER, PLEASE!', 'gallery-32',
+         'A packed room of BRUNCH, PLEASE! guests singing with arms raised',
+         'The same joy as brunch, just bigger. BIGGER, PLEASE! is an immersive, audience-powered singalong show where the theater becomes the show, with throwback songs, surprise audience participation and a few emotional plot twists. You might end up on stage. You might leave with a new best friend. The first one filled the Marion Palace Theatre on Oct. 17, 2026.',
+         'Marion Palace Theatre · 276 W. Center St., next door to Bucci’s',
+         '<a class="fam-btn" href="%s">Hear about the next one</a>' % u('/list/')),
+        ('Holidays · kids’ Christmas mission', 'SANTA, PLEASE!', 'santa-please-cover',
+         'Santa in red sunglasses with the SANTA, PLEASE! logo',
+         'Our annual holiday event for families. Kids come in PJs for a 90-minute mission to save Christmas at Passenger &amp; Rail Co., with cocoa, a cookie, a sleigh bell and a photo with Santa. That’s a wrap on 2026. Thanks to every family who came to save Christmas with us.',
+         'Back next holiday season · see santaplz.com for 2027 news',
+         ext_link('https://www.santaplz.com/' + UTM, 'Visit santaplz.com', 'fam-btn')),
+    ]
+    ev = ''.join(
+        '<article class="fam-card"><div class="fam-ph">%s</div><div class="fam-bd"><p class="fam-kicker">%s</p><h3>%s</h3>'
+        '<p class="fam-blurb">%s</p><p class="fam-meta">%s</p>%s</div></article>'
+        % (pic(img, alt), kick, name, blurb, meta, btn)
+        for kick, name, img, alt, blurb, meta, btn in events)
+    venues = [
+        ('Bucci’s Italian Scratch Kitchen', 'buccis-dining', 'Guests dining together at Bucci’s Italian Scratch Kitchen',
+         'Scratch-made Italian and the home of BRUNCH, PLEASE! Come back for dinner: fresh pasta, signature pizzas and chef-driven specials. 320 W. Center St.',
+         'https://www.buccisitalian.com/' + UTM),
+        ('Passenger &amp; Rail Co.', 'venue-passenger-rail', 'The outdoor patio at Passenger &amp; Rail Co. beside the PASSENGER &amp; RAIL CO. sign',
+         'Music, spirits and games inside a 1928 trolley station, right behind Bucci’s. Home of SANTA, PLEASE!, our annual kids’ Christmas mission.',
+         'https://www.passengerandrail.com/'),
+        ('The Brickyard on Main', 'venue-brickyard', 'A bride and groom dancing under string lights in the brick courtyard at The Brickyard on Main',
+         'A sophisticated urban-style wedding and event venue downtown, mixing modern and historic spaces. 135 S. Main St.',
+         'https://brickyardonmain.com/'),
+        ('Urban501', 'venue-urban501', 'Urban501 set for an event with round tables, black chairs and arched windows',
+         'A luxury venue upstairs in the Bucci’s building for weddings and special events, with a full bar and lounge, ceremony and cocktail spaces, a courtyard and two suites.',
+         'https://urban501.com/'),
+        ('The Brunch House', 'brunch-house', 'The Brunch House open-plan living room, kitchen and get-ready space',
+         'Your girls’-trip HQ, a 30-second walk from brunch. Private rooms, big shared spaces and a kitchen for the recovery snacks.',
+         'https://www.staybrunch.com/'),
+    ]
+    vn = ''.join(
+        '<article class="bpx-card bpx-cimg bpx-venue"><a class="bpx-vimg" href="%s" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">%s</a>'
+        '<h3>%s</h3><p>%s</p><a class="bpx-vlink" href="%s" target="_blank" rel="noopener">Visit %s <span aria-hidden="true">→</span></a></article>'
+        % (href, pic(img, alt), name, blurb, href, name.replace('&amp;', '&'))
+        for name, img, alt, blurb, href in venues)
+    return f'''<section class="bpx-sec bpx-events" id="other-events" aria-labelledby="ev-h"><div class="bpx-w" id="fam-bp">
+<p class="fam-here">You’re here for BRUNCH, PLEASE!</p>
+<p class="bpx-kick">More from the same crew</p>
+<h2 id="ev-h">The other <em>events</em></h2>
+<p class="bpx-lede">Brunch isn’t the only party we throw. Same music, same safe-space energy, different time of day.</p>
+<div class="fam-grid">{ev}</div>
+</div></section>
+<section class="bpx-sec bpx-venues" id="venues" aria-labelledby="vn-h"><div class="bpx-w">
+<p class="bpx-kick">Marion, Ohio</p>
+<h2 id="vn-h">Our <em>venues</em></h2>
+<p class="bpx-lede">We run a handful of spots around downtown Marion. Here’s the family.</p>
+<div class="bpx-vgrid">{vn}</div>
+</div></section>'''
+
+
+def home_story():
+    return f'''<section class="bpx-sec bpx-story" id="our-story" aria-labelledby="st-h"><div class="bpx-w bpx-storyg">
+<div class="bpx-storyph">{pic('gallery-24', 'Two friends in pink sunglasses and a tiara smiling at BRUNCH, PLEASE!')}</div>
+<div class="bpx-storytx">
+<p class="bpx-kick">Our story</p>
+<h2 id="st-h">How BRUNCH, PLEASE! <em>started</em></h2>
+<p>When Bucci’s first started serving brunch, it was slow. Alex has been a DJ for about 20 years, so in the summer of 2025 he tried something different: brunch, plus music that gets a room moving.</p>
+<p>It was packed. Completely packed. And everybody said the same thing: “Holy crap, this was just so much fun.”</p>
+<p>Then came the reason it matters. Guys on Facebook started talking trash about the women for having a good time. Alex made a video about it, and the comments filled up with bear emojis. That’s how he learned about “choose the bear,” and why a place where women can let loose and feel safe is so rare.</p>
+<blockquote class="bpx-quote"><p>“Women want a place to have fun and to feel safe, and if you create it, they will support it.”</p><footer>Alex, on TikTok</footer></blockquote>
+<p>That’s why BRUNCH, PLEASE! exists: a safe space where women can sing at the top of their lungs, drink too many mimosas and let their guard down with zero judgment. Since then, {PROOF_W} have made the trip to Marion.</p>
+<p class="bpx-note">As Alex put it to <a href="https://www.ashlandsource.com/2026/07/27/bite-club-marions-brunch-please-experience-brings-people-together-through-food-music-and-joy/" target="_blank" rel="noopener">Bite Club</a>: “It’s not about the food, it’s not about the music. Those are just a vessel for the real product, which is collective joy.”</p>
+</div></div></section>'''
+
+
+def build_things():
+    def card(tag, name, addr, body, links, meta=''):
+        lk = ''.join('<a href="%s"%s>%s</a>' % (h, '' if h.startswith(BASE + '/') or h.startswith('#') else ' target="_blank" rel="noopener"', t)
+                     for t, h in links)
+        return ('<article class="bpx-card bpx-ttd"><p class="bpx-tag">%s</p><h3>%s</h3>%s<p class="bpx-addr">%s</p><p>%s</p>'
+                '%s</article>' % (tag, name, '', addr, body, ('<p class="bpx-soc">%s</p>' % lk) if lk else ''))
+    ours = [
+        ('Dinner', 'Bucci’s Italian Scratch Kitchen', '320 W. Center St.',
+         'Scratch-made Italian, right where you brunch. Tue–Thu 11:30–9 · Fri 11:30–10 · Sat 4–10 · Closed Sun–Mon.',
+         [('Visit Bucci’s', 'https://www.buccisitalian.com/')]),
+        ('Drinks &amp; games', 'Passenger &amp; Rail Co.', '320 W. Center St., back of the Bucci’s building',
+         'Music, spirits and games inside a 1928 trolley station. Use the back door under the PASSENGER &amp; RAIL Co. sign.',
+         [('Visit Passenger &amp; Rail', 'https://www.passengerandrail.com/')]),
+        ('Stay the night', 'The Brunch House', 'Across from Bucci’s',
+         'Your girls’-trip HQ, a 30-second walk from brunch. Private rooms, big shared spaces and a kitchen for the recovery snacks.',
+         [('Book your stay', 'https://www.staybrunch.com/')]),
+        ('Weddings &amp; events', 'The Brickyard on Main', '135 S. Main St.',
+         'Our urban-style wedding and event venue, mixing modern and historic spaces.',
+         [('Visit The Brickyard', 'https://brickyardonmain.com/')]),
+        ('Weddings &amp; events', 'Urban501', '320 W. Center St., upstairs in the Bucci’s building',
+         'Our luxury venue for weddings and special events, with a full bar and lounge, a courtyard and two suites.',
+         [('Visit Urban501', 'https://urban501.com/')]),
+    ]
+    see = [
+        ('History', 'Harding Presidential Sites', '380 Mount Vernon Ave.',
+         'The restored home of Warren G. Harding, the 29th president, plus the Harding Presidential Library &amp; Museum. December through February it’s open Thu–Sat 9–5 and Sun 12–5. Closed Christmas Eve, Christmas and New Year’s Day, and closed Jan. 1–14 for cleaning and exhibit resets.',
+         [('Hours &amp; tickets', 'https://hardingpresidentialsites.org/hours-and-admissions/')]),
+        ('Shows &amp; movies', 'Marion Palace Theatre', '276 W. Center St., next door to Bucci’s',
+         'A historic Spanish Revival theater with live theater, concerts, family shows and movies. Home of our BIGGER, PLEASE! show.',
+         [('See what’s on', 'https://www.marionpalace.org/')]),
+        ('Railroad history', 'Marion Union Station', '532 W. Center St.',
+         'A beautifully preserved 1902 station, now a railroad museum and a top train-watching spot: about 60 freight trains pass through each day. Inside viewing is Wednesday 9:30–4:30 and Saturday 10–4.',
+         [('Details', 'https://www.visitmarionohio.com/attractions/marion-union-station-3/')]),
+        ('Quirky museum', 'Wyandot Popcorn Museum', 'Inside Heritage Hall, 169 E. Church St.',
+         'Billed as the world’s only popcorn museum, under a circus tent, with restored popcorn wagons and peanut roasters. Heads up: it’s closed December through April while exhibits reset, then open Wednesday–Sunday, May to October.',
+         [('Details', 'https://www.marionhistory.com/explore/wyandot-popcorn-museum/')]),
+        ('Get outside', 'Marion Tallgrass Trail', 'Trailhead: 2093 Holland Rd. W.',
+         'A paved rail trail on the old Erie-Lackawanna line. In the first mile you can spot trumpeter swans, bald eagles and a beaver lodge along a 53-acre lake.',
+         [('Trail info', 'https://marioncountyparks.info/tallgrass.html')]),
+        ('Walk downtown', 'The Bronze Plaque Project', 'Downtown Marion',
+         'Look for the bronze plaques on downtown buildings. Thanks to this project, 109 downtown buildings were added to the National Register of Historic Places in 2022.',
+         [('Details', 'https://www.visitmarionohio.com/attractions/the-bronze-plaque-project/')]),
+    ]
+    shop = [
+        ('Coffee', 'Sip Easy', '122 S. Main St.',
+         'A boutique coffee shop with art deco flair, espresso, cold brew, matcha and bakery treats. Saturday 8–3. Closed Sunday &amp; Monday.',
+         [('Sip Easy', 'https://www.sipeasycoffee.com/')]),
+        ('Shop local', 'Foxglove Hollow Home Decor', '285 W. Center St.',
+         'Home décor, candles, seasonal decor and curated gifts. Open Sunday 1–4.',
+         [('Foxglove Hollow', 'https://foxglove-hollow.com/')]),
+        ('Shop local', 'LuLu’s Toy Co.', '196 W. Center St.',
+         'A specialty toy store with nearly 1,500 toys, books, games and puzzles. Closed Sunday &amp; Monday; Saturday 10–4.',
+         [('LuLu’s Toy Co.', 'https://lulustoyco.com/')]),
+    ]
+    body = page_hero('Marion, Ohio', 'Things to do <em>while in town</em>',
+                     'Making a weekend out of brunch? Here’s our honest guide to downtown Marion: where to wander, what to see, and where to eat, drink and stay.',
+                     img='marion-aerial', alt='Aerial view of downtown Marion, Ohio') + f'''
+<nav class="bpx-jump" aria-label="On this page"><div class="bpx-w"><a href="#weekend">Your brunch weekend</a><a href="#ours">Our spots</a><a href="#see">See &amp; do</a><a href="#shop">Coffee &amp; shopping</a></div></nav>
+<section class="bpx-sec" id="weekend" aria-labelledby="we-h"><div class="bpx-w bpx-two">
+<div><p class="bpx-kick">Start here</p><h2 id="we-h">Your brunch <em>weekend</em></h2>
+<p>Doors open at 10 and we wrap up at 2, every Saturday and Sunday. There’s plenty of free parking on-site at Bucci’s, 320 W. Center St.</p>
+<p>Most of downtown is walkable from here, so you can grab a coffee, poke around the shops and still make it to your table.</p>
+<p>Need the nuts and bolts, like where to stay and where to shop? See <a href="{u('/plan-your-visit/')}">Plan your visit</a>.</p>
+<div class="bpx-ctas"><a class="bpx-pill" href="{u('/tickets/')}">Get tickets</a><a class="bpx-pill bpx-ghost bpx-ghost-ink" href="{u('/plan-your-visit/')}">Plan your visit</a></div></div>
+<div class="bpx-storyph">{pic('gallery-19', 'Friends singing together at BRUNCH, PLEASE!')}</div>
+</div></section>
+<section class="bpx-sec bpx-tint" id="ours" aria-labelledby="ou-h"><div class="bpx-w">
+<p class="bpx-kick">From our family</p><h2 id="ou-h">Our spots <em>downtown</em></h2>
+<div class="bpx-cards3">{''.join(card(*x) for x in ours)}</div></div></section>
+<section class="bpx-sec" id="see" aria-labelledby="se-h"><div class="bpx-w">
+<p class="bpx-kick">Out and about</p><h2 id="se-h">See <em>&amp; do</em></h2>
+<div class="bpx-cards3">{''.join(card(*x) for x in see)}</div>
+<p class="bpx-note">Hours change with the seasons and holidays, so check each spot’s site before you head out. More ideas: <a href="https://www.visitmarionohio.com/" target="_blank" rel="noopener">Marion Area Convention &amp; Visitors Bureau</a>.</p></div></section>
+<section class="bpx-sec bpx-tint" id="shop" aria-labelledby="sh-h"><div class="bpx-w">
+<p class="bpx-kick">Sip &amp; stroll</p><h2 id="sh-h">Coffee <em>&amp; shopping</em></h2>
+<div class="bpx-cards3">{''.join(card(*x) for x in shop)}</div></div></section>'''
+    page('/things-to-do/', 'Things to Do While in Town | Marion, Ohio Guide | BRUNCH, PLEASE!',
+         'A weekend guide to Marion, Ohio for out-of-town BRUNCH, PLEASE! guests: Harding Presidential Sites, Marion Palace Theatre, Marion Union Station, downtown coffee and shops, and our own spots.',
+         body, og='marion-aerial', body_cls='bpx-ttd-page')
 
 
 def build_privacy():
@@ -598,7 +778,7 @@ if __name__ == '__main__':
     os.makedirs(OUT)
     EVENTS = upcoming_events()
     build_home(); build_tickets(); build_menu(); build_list(); build_faqs(); build_contact(); build_sponsor()
-    build_gallery(); build_tour(); build_labs(); build_plan(); build_privacy(); build_shop(); build_404()
+    build_gallery(); build_tour(); build_labs(); build_plan(); build_things(); build_privacy(); build_shop(); build_404()
     # every other live Squarespace slug -> its new home
     redirect('/home/', '/'); redirect('/home-test/', '/'); redirect('/cart/', '/shop/'); redirect('/sponsor/', '/contact-6/')
     for p in json.load(open(os.path.join(SRC, 'products.json'))):
