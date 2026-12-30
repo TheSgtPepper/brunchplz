@@ -269,3 +269,30 @@ body.bpx-lock{overflow:hidden}
 .bpx-ttd .bpx-tag{color:var(--pink2)!important}
 #bpzh .bpx-wklink .pill.pink{background:var(--pink2)}
 .bpx-ttd-page #weekend .bpx-ctas .bpx-pill:not(.bpx-ghost){background:var(--pink2)}
+
+/* ---------- server hiring card (homepage), above the existing chat button ---------- */
+.bpx-hire{position:fixed;right:22px;bottom:86px;z-index:40;width:272px;max-width:calc(100vw - 20px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"eye close" "title title" "text text" "cta cta";align-items:center;padding:12px 16px 16px;background:var(--ink);color:#fff;border:1px solid rgba(255,31,142,.6);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.35),0 0 24px rgba(224,0,122,.2);text-align:left}
+.bpx-hire[hidden],body.bpx-lock .bpx-hire,body:has(#bpzc.open) .bpx-hire,body:has(#bpzh-ov.on) .bpx-hire{display:none}
+.bpx-hire .bpx-hire-eye{grid-area:eye;margin:0;font:800 11px/1.2 Inter,Helvetica,Arial,sans-serif;letter-spacing:.14em;color:var(--soft)}
+.bpx-hire .bpx-hire-title{grid-area:title;margin:0 0 8px;color:#fff;font:400 28px/1 Anton,Impact,sans-serif;text-transform:uppercase}
+.bpx-hire .bpx-hire-text{grid-area:text;margin:0 0 14px;color:#f2f2f2;font:500 14px/1.4 Inter,Helvetica,Arial,sans-serif}
+.bpx-hire-close{grid-area:close;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;cursor:pointer}
+.bpx-hire-close:hover{background:#333}
+.bpx-hire .bpx-hire-cta{grid-area:cta;display:flex;align-items:center;justify-content:center;min-height:42px;padding:10px 16px;border-radius:10px;background:var(--pink2);color:#fff;font:400 16px/1 Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.bpx-hire .bpx-hire-cta:hover{background:#b80065;color:#fff}
+.bpx-hire-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#main:focus{outline:none}
+body:has(#bpx-hire:not([hidden])) .bpx-ft{padding-bottom:270px}
+@media(max-width:700px){
+ .bpx-hire{left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));width:auto;padding:8px 4px 9px 12px;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"eye title cta close" "text text text text";column-gap:6px;row-gap:3px;border-radius:14px}
+ .bpx-hire .bpx-hire-eye{font-size:10px;letter-spacing:.08em;white-space:nowrap}
+ .bpx-hire .bpx-hire-title{margin:0;font-size:19px;line-height:1}
+ .bpx-hire .bpx-hire-text{margin:0;font-size:12px;line-height:1.3}
+ .bpx-hire-close{width:40px;height:40px;margin:0;justify-self:end}
+ .bpx-hire .bpx-hire-cta{min-height:36px;padding:8px 11px;font-size:14px;border-radius:8px}
+ body:has(#bpx-hire:not([hidden])) .bpx-ft{padding-bottom:170px}
+}
+@media(max-width:359px){
+ .bpx-hire{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"eye eye close" "title cta cta" "text text text";row-gap:3px}
+}
+@media print{.bpx-hire{display:none}}

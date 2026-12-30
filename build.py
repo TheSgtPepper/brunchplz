@@ -41,6 +41,9 @@ FAMILY = [("Bucci's Italian", 'https://www.buccisitalian.com'),
           ('Passenger & Rail Co.', 'https://www.passengerandrail.com/'),
           ('The Brickyard on Main', 'https://brickyardonmain.com/'),
           ('Urban501', 'https://urban501.com/')]
+SERVER_APP = 'https://docs.google.com/forms/d/e/1FAIpQLSfAZBYDfH1DzDKrWJf08VRrAEhDm4nnf5qsv9QLPmyrjzGbzw/viewform'
+SERVER_ATTRS = 'href="%s" target="_blank" rel="noopener noreferrer"' % SERVER_APP
+JOIN_TEAM = f'<a {SERVER_ATTRS}>Join the Team</a>'
 NAV = [('Tickets', '/tickets/'), ('Menu', '/menu/'), ('Merch', '/shop/'), ('FAQ', '/faqs/'),
        ('Sponsor', '/contact-6/'), ('Contact', '/contact/')]
 
@@ -258,6 +261,8 @@ def header(path):
     dl = ''.join('<a href="%s"%s>%s</a>' % (u(p), ' aria-current="page"' if path == p else '', t) for t, p in
                  [('Home', '/')] + NAV + [('Photos', '/photo-gallery/'), ('Plan your visit', '/plan-your-visit/'), ('Things to do', '/things-to-do/'),
                                           ('Join the list', '/list/')])
+    links += JOIN_TEAM
+    dl += JOIN_TEAM
     soc = ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (h, t) for t, h in SOCIAL)
     return f'''<a class="bpx-skip" href="#main">Skip to content</a>
 <header class="bpx-nav" id="bpx-nav">
@@ -271,6 +276,17 @@ def header(path):
 '''
 
 
+def hiring_card():
+    return f"""<aside class="bpx-hire" id="bpx-hire" aria-labelledby="bpx-hire-title" hidden>
+<p class="bpx-hire-eye">NOW HIRING</p>
+<button class="bpx-hire-close" type="button" aria-label="Dismiss hiring notice"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<h2 class="bpx-hire-title" id="bpx-hire-title">Brunch Servers</h2>
+<p class="bpx-hire-text">Join the BRUNCH, PLEASE! team at Bucci's.</p>
+<a class="bpx-hire-cta" {SERVER_ATTRS}>Apply Now<span class="bpx-hire-sr"> (opens in a new tab)</span></a>
+</aside>
+"""
+
+
 def footer():
     soc = ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (h, t) for t, h in SOCIAL)
     fam = ''.join('<a href="%s" target="_blank" rel="noopener">%s</a>' % (h, t) for t, h in FAMILY)
@@ -278,7 +294,7 @@ def footer():
                   [('Tickets', '/tickets/'), ('Menu', '/menu/'), ('Merch', '/shop/'), ('FAQs', '/faqs/'),
                    ('Photos', '/photo-gallery/'), ('Plan your visit', '/plan-your-visit/'), ('Things to do', '/things-to-do/'),
                    ('Building tour', '/building-tour/'), ('Join the list', '/list/'), ('Sponsor', '/contact-6/'),
-                   ('Contact', '/contact/')])
+                   ('Contact', '/contact/')]) + JOIN_TEAM
     chat = localize(block('chat_widget.html'))
     return f'''<footer class="bpx-ft">
 <div class="bpx-ftg">
@@ -305,7 +321,7 @@ SC = '<' + '/script>'
 def page(path, title, desc, body, og='pink-banner', extra_head='', body_cls='', extra_ld=()):
     extra_head += ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + SC + '\n' for x in extra_ld)
     out = head(title, desc, path, og, extra_head) + '<body class="%s">\n' % body_cls + header(path) + \
-        '<main id="main">\n' + body + '\n</main>\n' + footer() + '</body>\n</html>\n'
+        '<main id="main">\n' + body + '\n</main>\n' + footer() + (hiring_card() if path == '/' else '') + '</body>\n</html>\n'
     assert 'scream-sing' not in out.lower() and 'world famous' not in out.lower(), path
     d = os.path.join(OUT, path.strip('/'))
     os.makedirs(d, exist_ok=True)

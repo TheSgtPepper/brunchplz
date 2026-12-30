@@ -9,6 +9,26 @@
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') setDr(false); });
   addEventListener('resize', function () { if (innerWidth > 980) setDr(false); });
 
+  // dismissible server hiring card
+  var hire = d.getElementById('bpx-hire'), hireKey = 'brunchplzHiringCardDismissed_20261229';
+  if (hire) {
+    var dismissed = false;
+    try { dismissed = localStorage.getItem(hireKey) === '1'; } catch (e) {}
+    hire.hidden = dismissed;
+    hire.querySelector('.bpx-hire-close').addEventListener('click', function () {
+      hire.hidden = true;
+      try { localStorage.setItem(hireKey, '1'); } catch (e) {}
+      var main = d.getElementById('main');
+      if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+    });
+    addEventListener('storage', function (e) {
+      if (e.key === hireKey) hire.hidden = e.newValue === '1';
+    });
+    addEventListener('pageshow', function () {
+      try { if (localStorage.getItem(hireKey) === '1') hire.hidden = true; } catch (e) {}
+    });
+  }
+
   // Jotform note forms (contact + sponsor): post into a hidden iframe, then show the thank-you
   d.querySelectorAll('.bpx-form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
