@@ -1,5 +1,5 @@
 {
- "live_mode": false,
+ "live_mode": true,
  "pages": [
   "/",
   "/tickets/",
@@ -9,14 +9,19 @@
   "/contact/",
   "/contact-6/",
   "/photo-gallery/",
-  "/building-tour/",
   "/brunchlabs/",
   "/plan-your-visit/",
   "/things-to-do/",
   "/privacy-policy/",
+  "/privacy/",
+  "/terms/",
   "/shop/"
  ],
  "redirects": [
+  [
+   "/building-tour/",
+   "/photo-gallery/"
+  ],
   [
    "/home/",
    "/"

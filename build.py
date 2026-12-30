@@ -9,7 +9,7 @@ LAUNCH SWITCH: flip LIVE_MODE to True on DNS cutover day. That one line:
   * writes sitemap.xml + robots.txt (Allow + Sitemap)
   * turns on GA4 / TikTok / Meta pixels and the worker-first events feed
 """
-LIVE_MODE = False   # <- the 1-line switch. Keep False until Alex green-lights DNS.
+LIVE_MODE = True   # <- the 1-line switch. Keep False until Alex green-lights DNS.
 
 import html, json, os, re, shutil
 from bs4 import BeautifulSoup
@@ -27,7 +27,7 @@ WORKER_FEED = 'https://brunchplz-chat.brunchplz.workers.dev/events.json'  # allo
 MERCH_FEED = 'https://thesgtpepper.github.io/brunchplz-events/merch.json'
 STORE = 'https://tickets.brunchplz.com/events/brickyardonmain/store'
 NOTE_FORM = '263078066978069'   # Jotform "send us a note" (same form as the homepage contact section)
-PROOF = '15,000+ guests from 47 states and 5 countries'
+PROOF = '15,000+ women from 47 states and 5 countries'
 PROOF_W = '15,000+ women from 47 states and 5 countries'
 EMAIL, PHONE, PHONE_TEL = 'hello@brunchplz.com', '740-661-0042', '+17406610042'
 ADDRESS = '320 W. Center St., Marion, OH 43302'
@@ -197,7 +197,7 @@ def localize(s):
     s = re.sub(r'(href|src|action)="/(?!/)', lambda m: '%s="%s/' % (m.group(1), BASE), s)
     s = s.replace("href=\"" + BASE + "/#bpzh-dates\"", 'href="' + u('/tickets/') + '"')
     # nicer canonical slugs with trailing slash (avoids the GitHub Pages 301 hop)
-    for slug in ['tickets', 'menu', 'shop', 'faqs', 'list', 'privacy-policy', 'contact', 'contact-6']:
+    for slug in ['tickets', 'menu', 'shop', 'faqs', 'list', 'privacy-policy', 'privacy', 'terms', 'contact', 'contact-6']:
         s = s.replace('href="%s/%s"' % (BASE, slug), 'href="%s/%s/"' % (BASE, slug))
     s = re.sub(r'<link href="https://fonts\.googleapis\.com/css2[^>]*>', '', s)   # fonts load once in <head>
     s = s.replace('<link href="https://fonts.googleapis.com" rel="preconnect"/>', '')
@@ -293,9 +293,9 @@ def footer():
     exp = ''.join('<a href="%s">%s</a>' % (u(p), t) for t, p in
                   [('Tickets', '/tickets/'), ('Menu', '/menu/'), ('Merch', '/shop/'), ('FAQs', '/faqs/'),
                    ('Photos', '/photo-gallery/'), ('Plan your visit', '/plan-your-visit/'), ('Things to do', '/things-to-do/'),
-                   ('Building tour', '/building-tour/'), ('Join the list', '/list/'), ('Sponsor', '/contact-6/'),
+                   ('Join the list', '/list/'), ('Sponsor', '/contact-6/'),
                    ('Contact', '/contact/')]) + JOIN_TEAM
-    chat = localize(block('chat_widget.html'))
+    chat = localize(block('chat_widget.html')).replace('__PRIVACY__', u('/privacy/'))
     return f'''<footer class="bpx-ft">
 <div class="bpx-ftg">
 <div class="bpx-fb"><a class="bpx-flogo" href="{u('/')}">BRUNCH,<br><em>PLEASE!</em></a>
@@ -307,7 +307,7 @@ def footer():
 <div><h3>Explore</h3><div class="bpx-fl">{exp}</div></div>
 <div><h3>Follow</h3><div class="bpx-fl">{soc}</div><h3 class="bpx-fam">The family</h3><div class="bpx-fl">{fam}</div></div>
 </div>
-<div class="bpx-fbot"><span>© {YEAR} BRUNCH, PLEASE! · Marion, Ohio</span><a href="{u('/privacy-policy/')}">Privacy Policy</a></div>
+<div class="bpx-fbot"><span>© {YEAR} BRUNCH, PLEASE! · Marion, Ohio</span><nav class="bpx-legal" aria-label="Legal"><a href="{u('/privacy/')}">Privacy Policy</a><a href="{u('/terms/')}">Terms of Service</a></nav></div>
 </footer>
 <script>window.BPZ_CHAT_ENDPOINT="https://brunchplz-chat.brunchplz.workers.dev";window.BPZ_NOTE_ACTION="https://submit.jotform.com/submit/{NOTE_FORM}";</script>
 {chat}
@@ -318,10 +318,17 @@ def footer():
 SC = '<' + '/script>'
 
 
+def accessible(out):
+    out = out.replace('<main id="main">', '<main id="main" tabindex="-1">')
+    out = out.replace('</body>', '<link rel="stylesheet" href="%s?v=%s">' % (u('/assets/a11y.css'), CSSV) + '</body>')
+    return re.sub(r'(<iframe\b[^>]*?) title=""', r'\1 title="Form submission"', out)
+
+
 def page(path, title, desc, body, og='pink-banner', extra_head='', body_cls='', extra_ld=()):
     extra_head += ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False) + SC + '\n' for x in extra_ld)
     out = head(title, desc, path, og, extra_head) + '<body class="%s">\n' % body_cls + header(path) + \
         '<main id="main">\n' + body + '\n</main>\n' + footer() + (hiring_card() if path == '/' else '') + '</body>\n</html>\n'
+    out = accessible(out)
     assert 'scream-sing' not in out.lower() and 'world famous' not in out.lower(), path
     d = os.path.join(OUT, path.strip('/'))
     os.makedirs(d, exist_ok=True)
@@ -353,6 +360,7 @@ def note_form(fid, prefix='', button='Send'):
 <label>Message*<textarea name="q5_q5_textarea3" rows="5" required></textarea></label>
 <input type="text" name="website" class="bpx-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="bpx-pill" type="submit">{button}</button>
+<p class="bpx-disclosure" id="{fid}-disclosure">We get your message through Jotform and use your details to reply. <a href="{u('/privacy/')}">Privacy Policy</a></p>
 <p class="bpx-ok" hidden>Thanks! We got your message and will get back to you soon.</p></form>'''
 
 
@@ -394,6 +402,13 @@ def build_home():
         wk.append(BeautifulSoup('<div class="bpx-wklink"><a class="pill pink" href="%s">Things to do while in town →</a></div>' % u('/things-to-do/'), 'html.parser'))
     body = str(soup)
     body = body.replace('Sundays, Nov 29 – Dec 20 · 3 PM &amp; 5 PM · $25 per person · under 2 free', 'Sundays through Dec 20 · 3 PM &amp; 5 PM · New date: Mon, Dec 21 · 4 PM &amp; 6 PM · $25 per person · under 2 free')
+    hs = BeautifulSoup(body, 'html.parser')
+    hf = hs.select_one('#bpzh-contact form')
+    hf.append(BeautifulSoup('<p class="bpx-disclosure" id="home-disclosure">We get your message through Jotform and use your details to reply. <a href="%s">Privacy Policy</a></p>' % u('/privacy/'), 'html.parser'))
+    stat = hs.select_one('#bpzh .stats i')
+    if stat is not None and stat.get_text(strip=True) == 'Guests':
+        stat.string = 'Women'
+    body = str(hs)
     body = body.replace('slightly tipsy adults scream-singing.', 'slightly tipsy adults belting out every word.')
     page('/', 'BRUNCH, PLEASE! | Sing-along brunch in Marion, Ohio',
          'Mimosas, avocado toast and a full-room throwback singalong from Beyoncé to Blink-182. ' + PROOF + '. Grab your crew and book a table in Marion, Ohio!',
@@ -406,7 +421,7 @@ def build_tickets():
     tips = f'''<section class="bpx-sec bpx-tips"><div class="bpx-w"><p class="bpx-kick">Read me</p><h2>Tips, tricks <em>&amp; definitions</em></h2>
 <div class="bpx-cards4">
 <div class="bpx-card"><h3>Coming with a large group?</h3><p>Make sure all tickets are purchased under the same name so we can seat you together.</p></div>
-<div class="bpx-card"><h3>How’s the Party Room seating?</h3><p>Want to see what the Party Room is? <a href="{u('/building-tour/')}">Take the building tour</a> and look around.</p></div>
+<div class="bpx-card"><h3>How’s the Party Room seating?</h3><p>Want to see what the Party Room is? <a href="{u('/photo-gallery/')}">See our photos</a> to get a feel for brunch.</p></div>
 <div class="bpx-card"><h3>What does “Waitlist” mean?</h3><p>Waitlist = Sold Out. If additional tickets become available, we’ll email everyone on the waitlist.</p></div>
 <div class="bpx-card"><h3>Keep missing tickets?</h3><p><a href="{u('/list/')}">Join our email &amp; text list</a> and be the first to know when new dates drop.</p></div>
 </div><p class="bpx-note">Questions about tickets? Check the <a href="{u('/faqs/')}">FAQs</a> or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></section>'''
@@ -425,6 +440,15 @@ def build_menu():
 
 def build_list():
     blk = localize(block('blk_list.html'))
+    ls = BeautifulSoup(blk, 'html.parser')
+    pp = ls.select_one('#bpzl .pp')
+    pp.clear()
+    pp['class'] = ['pp', 'bpx-disclosure']
+    pp['id'] = 'list-disclosure'
+    pp.append(BeautifulSoup('Your signup goes through Jotform. We’ll only use it for the email or text updates you choose about new dates and tickets. Unsubscribe anytime. <a href="%s">Privacy Policy</a>' % u('/privacy/'), 'html.parser'))
+    pp.extract()
+    ls.select_one('#bpzl form button').insert_after(pp)
+    blk = str(ls)
     page('/list/', 'Join the List | BRUNCH, PLEASE!',
          'New dates sell out fast. Get an email or text when new BRUNCH, PLEASE! dates and tickets drop.',
          '<div class="bpx-listwrap">' + blk + '</div>')
@@ -499,7 +523,7 @@ def build_sponsor():
 <div class="bpx-copy"><p class="bpx-kick">More than just brunch.</p><h2>It’s a cultural <em>moment.</em></h2>
 <p>Hundreds of women (and a few brave men) pack the house every weekend for mimosas, avocado toast, and belting out throwback anthems. We sell out every single week. Months in advance. With guests flying in from out of state just to join the party.</p>
 <p>Partner with us and put your brand in the middle of the action. In every photo, every tag, every memory.</p>
-<div class="bpx-stats3"><div><b>15,000+</b><span>Guests</span></div><div><b>47</b><span>States</span></div><div><b>5</b><span>Countries</span></div></div>
+<div class="bpx-stats3"><div><b>15,000+</b><span>Women</span></div><div><b>47</b><span>States</span></div><div><b>5</b><span>Countries</span></div></div>
 {pic('gallery-12-sm', 'Guests dancing at BRUNCH, PLEASE!', cls='bpx-round')}</div>
 <div class="bpx-panel" id="sponsor-form"><h2>Fill out the form and let’s plan something unforgettable.</h2>{note_form('sp', prefix='[Sponsorship inquiry] ', button='Let’s talk')}</div>
 </div></section>'''
@@ -524,17 +548,10 @@ def build_gallery():
          body, og='gallery-01')
 
 
-def build_tour():
-    body = page_hero('Building tour', 'See the <em>Party Room.</em>', 'Click the play button to see the view from the party room entrance. Feel free to move around and explore the building!') + f'''
-<section class="bpx-sec"><div class="bpx-w"><div class="bpx-embed bpx-mp" data-src="https://my.matterport.com/show/?m=QKws6y2wWAm&amp;ss=32&amp;sr=-2.89,1.2&amp;play=1">
-{pic('gallery-05', 'The BRUNCH, PLEASE! party room at Bucci’s')}<button type="button" class="bpx-play"><span>▶</span> Start the 3D tour</button></div>
-<p class="bpx-note">Coming with a group? Buy all tickets under the same name so we can seat you together. <a href="{u('/tickets/')}">Get tickets →</a></p></div></section>'''
-    page('/building-tour/', 'Building Tour | BRUNCH, PLEASE!', 'Take a 3D tour of the BRUNCH, PLEASE! party room at Bucci’s in Marion, Ohio.', body)
-
-
 def build_labs():
     body = page_hero('Brunch Labs', 'Brunch <em>Labs.</em>', 'Help us cook up what’s next.') + '''
-<section class="bpx-sec"><div class="bpx-w bpx-narrow"><div class="bpx-gform"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdCX-iGnRsJC7uvtWJdDRZ6B015duRB3E6cIMr4SohIHG7G4g/viewform?embedded=true" title="Brunch Labs form" loading="lazy">Loading…</iframe></div></div></section>'''
+<section class="bpx-sec"><div class="bpx-w bpx-narrow"><div class="bpx-gform"><iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdCX-iGnRsJC7uvtWJdDRZ6B015duRB3E6cIMr4SohIHG7G4g/viewform?embedded=true" title="Brunch Labs form" loading="lazy">Loading…</iframe></div><p class="bpx-disclosure bpx-labs-disclosure">This form is provided by Google. We use your answers to help plan what’s next for BRUNCH, PLEASE! <a href='__PRIVACY__'>Privacy Policy</a></p></div></section>'''
+    body = body.replace('__PRIVACY__', u('/privacy/'))
     page('/brunchlabs/', 'Brunch Labs | BRUNCH, PLEASE!', 'Brunch Labs from BRUNCH, PLEASE!', body)
 
 
@@ -743,8 +760,110 @@ def build_privacy():
     txt = ''.join('<h2>%s</h2>%s' % (h, ''.join('<p>%s</p>' % p for p in ps)) for h, ps in sec)
     body = page_hero('Privacy Policy', 'Messaging Terms <em>&amp; Conditions</em>') + f'''
 <section class="bpx-sec"><div class="bpx-w bpx-narrow bpx-prose"><p><b>BRUNCH, PLEASE!</b><br>135 S Main St Marion OH US 43302-3701<br><a href="mailto:hello@brunchplz.com">hello@brunchplz.com</a><br><a href="http://eepurl.com/jpinYg" target="_blank" rel="noopener">http://eepurl.com/jpinYg</a></p>
+<p>Read our full <a href="{u('/privacy/')}">Privacy Policy</a> and <a href="{u('/terms/')}">Terms of Service</a>.</p>
 <p><b>Messaging Terms &amp; Conditions</b><br>BRUNCH, PLEASE! | 135 S Main St Marion OH US 43302-3701</p>{txt}</div></section>'''
     page('/privacy-policy/', 'Privacy Policy | BRUNCH, PLEASE!', 'BRUNCH, PLEASE! messaging terms, conditions and privacy information.', body)
+
+
+def legal_link(name, url):
+    return '<a href="%s" target="_blank" rel="noopener">%s</a>' % (url, name)
+
+
+def build_full_privacy():
+    L = legal_link
+    body = page_hero('The fine print', 'Privacy <em>Policy</em>') + f'''
+<section class="bpx-sec"><div class="bpx-w bpx-narrow bpx-prose">
+<p>Last updated December 29, 2026</p>
+<p>This policy explains what information BRUNCH, PLEASE! (“we,” “us”) collects through brunchplz.com, how we use it, and the choices you have. BRUNCH, PLEASE! happens at Bucci’s Italian Scratch Kitchen, {ADDRESS}.</p>
+
+<h2>Hosting and basic website data</h2>
+<p>Our website is hosted on GitHub Pages. Like most hosts, GitHub may keep standard server logs, such as your IP address, browser type and the pages you request, to run and secure the site. We also load fonts from Google Fonts, and your browser loads event and merch information from GitHub Pages, a Cloudflare service we use, and Ticket Tailor image servers. Those services receive standard request information, such as your IP address and browser type.</p>
+
+<h2>Analytics and advertising</h2>
+<p>We use Google Analytics 4 to understand how people use this website, such as which pages they visit. We also use the TikTok Pixel and Meta Pixel to measure our advertising and help show or measure ads on TikTok, Facebook and Instagram. These services load when you open a page and may use cookies and similar technology to collect information such as your IP address, device and browser details, and the pages you view.</p>
+<p>You can block or delete cookies in your browser settings. You can also use the {L('Google Analytics opt-out add-on', 'https://tools.google.com/dlpage/gaoptout')} and review the privacy information from {L('Google', 'https://policies.google.com/privacy')}, {L('TikTok', 'https://www.tiktok.com/legal/page/us/privacy-policy/en')} and {L('Meta', 'https://www.facebook.com/privacy/policy/')}.</p>
+
+<h2>Information saved in your browser</h2>
+<p>Your browser remembers if you dismiss our hiring notice, using local storage. During your browser session, session storage keeps your chat conversation and whether you’ve opened or sent a note through the chat.</p>
+
+<h2>Contact and sponsorship forms</h2>
+<p>When you send us a note or a sponsorship inquiry, your name, email address, optional phone number and message go to us through Jotform. We use that information to respond to you. You can also email or call us directly. See {L('Jotform’s privacy policy', 'https://www.jotform.com/privacy/')}.</p>
+
+<h2>Email and text list</h2>
+<p>If you join our list, your first name, email address and, if you provide it, mobile phone number are collected through Jotform. We send email updates, text messages, or both, depending on what you choose, about new dates and ticket drops. You can unsubscribe from emails using the unsubscribe link, or reply STOP to a text message. Signing up is optional and isn’t required to buy tickets. Our <a href="{u('/privacy-policy/')}">text messaging terms</a> have more details.</p>
+
+<h2>Tickets, waitlists and merch</h2>
+<p>Ticket Tailor sells our tickets and merch, including gift cards, and handles waitlists. Ticket and merch checkout may open in an overlay on our site or on Ticket Tailor’s own site. Ticket Tailor collects the information needed to complete your purchase, such as your contact and payment details, and may use its own cookies. See {L('Ticket Tailor’s privacy policy', 'https://www.tickettailor.com/privacy')}.</p>
+
+<h2>Google Forms</h2>
+<p>Our “Join the Team” links open a Google Form for server applications. Google receives what you submit, and we use it to consider your application. Our Brunch Labs page also embeds a Google Form for sharing ideas about what’s next. Google may receive information and set cookies when that embedded form loads. See {L('Google’s privacy policy', 'https://policies.google.com/privacy')}.</p>
+
+<h2>Website chat</h2>
+<p>Our chat is an automated helper that runs on Cloudflare. Your questions and recent chat history are sent to our chat service, and some questions are processed by OpenAI to generate an answer. We may keep a private log of questions and answers for up to 90 days to improve the chat. We filter email addresses and phone numbers out of that log, but please don’t type sensitive information into the chat. If you send us a note from the chat, your contact details go directly to Jotform, not to the chat service.</p>
+
+<h2>Links to other sites</h2>
+<p>Our site links to sister businesses and other websites, including social media, Google Maps and local businesses in our visitor guides. Those sites have their own privacy practices.</p>
+
+<h2>How we use and share information</h2>
+<p>We use the information above to run this website, respond to you, process ticket and merch orders, handle job applications, send the updates you asked for, and understand and measure our website and advertising. We share information with the service providers named here, with Google, TikTok and Meta through the analytics and advertising tools described above, and when the law requires it.</p>
+
+<h2>Your choices</h2>
+<p>You can unsubscribe from emails or text STOP at any time. To ask what information we hold about you, or to ask us to correct or delete it, email <a href="mailto:{EMAIL}">{EMAIL}</a> or call <a href="tel:{PHONE_TEL}">{PHONE}</a>. You can also ask us for help if you need an accessible version of this website.</p>
+
+<h2>Children</h2>
+<p>This website is not directed to children under 13, and we do not knowingly collect personal information from them online.</p>
+
+<h2>Changes to this policy</h2>
+<p>We may update this policy from time to time. The date at the top shows when it was last updated.</p>
+
+<h2>Contact us</h2>
+<p>BRUNCH, PLEASE!<br>{ADDRESS}<br><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+<p>See also our <a href="{u('/terms/')}">Terms of Service</a>.</p>
+</div></section>'''
+    page('/privacy/', 'Privacy Policy | BRUNCH, PLEASE!', 'How BRUNCH, PLEASE! collects, uses and handles information through brunchplz.com.', body)
+
+
+def build_terms():
+    page_body = page_hero('The fine print', 'Terms of <em>Service</em>') + f'''
+<section class="bpx-sec"><div class="bpx-w bpx-narrow bpx-prose">
+<p>Last updated December 29, 2026</p>
+<p>These terms apply to your use of brunchplz.com, the website of BRUNCH, PLEASE!, at Bucci’s Italian Scratch Kitchen, {ADDRESS}. By using the site, you agree to these terms.</p>
+
+<h2>Tickets and refunds</h2>
+<p>Tickets are sold through Ticket Tailor. All ticket sales are final, and refunds aren’t available unless we cancel the event on our end. Tickets are transferable: forward your confirmation email to a friend and they can take your place. We assign tables, so buy your group’s tickets under the same name to sit together.</p>
+<p>Your ticket covers admission and entertainment. Food and drinks are purchased separately at brunch. We run rain or shine; if extreme weather makes it unsafe to open, we’ll reschedule and your tickets will roll over to the new date.</p>
+
+<h2>Merch and gift cards</h2>
+<p>Merch, including gift cards, is sold through Ticket Tailor and picked up at brunch. Ticket Tailor’s own terms and any terms shown at checkout also apply.</p>
+
+<h2>At brunch</h2>
+<p>We market BRUNCH, PLEASE! as a 21+ event. Email us ahead of time if you’re asking about an exception. Please respect other guests and our team, and help keep brunch a safe space for women to have fun.</p>
+
+<h2>Email, texts and forms</h2>
+<p>Joining our email or text list is optional. You can unsubscribe at any time; see our <a href="{u('/privacy-policy/')}">text messaging terms</a>. Our <a href="{u('/privacy/')}">Privacy Policy</a> explains how we handle information. Our website chat is automated and can’t see your orders, so email us about your order or anything you’re unsure of.</p>
+
+<h2>Information on this site</h2>
+<p>We work to keep dates, prices, menus and event details accurate, but they can change. Please check with us about allergens or dietary needs. Our visitor guides include local businesses we like; their hours and details are their own.</p>
+
+<h2>Our content</h2>
+<p>The text, photos, logos and design on this site belong to BRUNCH, PLEASE! or are used with permission. Please don’t copy or reuse them for commercial purposes without our permission.</p>
+
+<h2>Links to other websites</h2>
+<p>We link to other websites, including our service providers, sister businesses and local businesses. We’re not responsible for the content or practices of those sites.</p>
+
+<h2>Using the site</h2>
+<p>Please use the site lawfully and don’t interfere with how it works or try to access parts of it that aren’t meant for the public.</p>
+
+<h2>Disclaimer</h2>
+<p>The site is provided “as is.” To the extent the law allows, BRUNCH, PLEASE! isn’t liable for losses that come from using the site or relying on information on it.</p>
+
+<h2>Changes to these terms</h2>
+<p>We may update these terms from time to time. The date at the top shows when they were last updated.</p>
+
+<h2>Contact us</h2>
+<p>BRUNCH, PLEASE!<br>{ADDRESS}<br><a href="tel:{PHONE_TEL}">{PHONE}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+</div></section>'''
+    page('/terms/', 'Terms of Service | BRUNCH, PLEASE!', 'Terms for using the BRUNCH, PLEASE! website and buying tickets and merch.', page_body)
 
 
 def build_shop():
@@ -760,12 +879,13 @@ def build_shop():
 
 
 def build_404():
-    known = {'/home': '/', '/home-test': '/', '/cart': '/shop/', '/sponsor': '/contact-6/', '/gallery': '/photo-gallery/', '/faq': '/faqs/'}
+    known = {'/building-tour': '/photo-gallery/', '/home': '/', '/home-test': '/', '/cart': '/shop/', '/sponsor': '/contact-6/', '/gallery': '/photo-gallery/', '/faq': '/faqs/'}
     js = json.dumps({u(k): u(v) for k, v in known.items()})
     body = page_hero('404', 'Wrong <em>table.</em>', 'That page moved or never existed. The party’s still this way.',
                      cta=[('Get tickets', u('/tickets/')), ('Home', u('/'))])
     body += f'<script>(function(){{var m={js},p=location.pathname.replace(/\\/+$/,"").toLowerCase();if(m[p])location.replace(m[p]);else if(p.indexOf("{BASE}/shop/p/")===0)location.replace("{u("/shop/")}")}})()</script>'
     out = head('Page not found | BRUNCH, PLEASE!', 'Page not found.', '/404.html') + '<body>\n' + header('') + '<main id="main">' + body + '</main>' + footer() + '</body></html>\n'
+    out = accessible(out)
     out = out.replace('<link rel="canonical" href="%s/404.html">' % SITE_URL, '<meta name="robots" content="noindex">' if LIVE_MODE else '')
     open(os.path.join(OUT, '404.html'), 'w').write(out)
 
@@ -773,6 +893,7 @@ def build_404():
 def write_static():
     shutil.copytree(os.path.join(HERE, 'assets', 'img'), os.path.join(OUT, 'assets', 'img'))
     shutil.copy(os.path.join(HERE, 'assets', 'site.css'), os.path.join(OUT, 'assets', 'site.css'))
+    shutil.copy(os.path.join(HERE, 'assets', 'a11y.css'), os.path.join(OUT, 'assets', 'a11y.css'))
     shutil.copy(os.path.join(HERE, 'assets', 'site.js'), os.path.join(OUT, 'assets', 'site.js'))
     open(os.path.join(OUT, '.nojekyll'), 'w').write('')
     if LIVE_MODE:
@@ -786,7 +907,7 @@ def write_static():
 
 
 PAGES, REDIRECTS = [], []
-CSSV = str(int(os.path.getmtime(os.path.join(HERE, 'assets', 'site.css'))) % 100000)
+CSSV = str(int(max(os.path.getmtime(os.path.join(HERE, 'assets', n)) for n in ('site.css','site.js','a11y.css'))) % 100000)
 
 if __name__ == '__main__':
     if os.path.isdir(OUT):
@@ -794,7 +915,7 @@ if __name__ == '__main__':
     os.makedirs(OUT)
     EVENTS = upcoming_events()
     build_home(); build_tickets(); build_menu(); build_list(); build_faqs(); build_contact(); build_sponsor()
-    build_gallery(); build_tour(); build_labs(); build_plan(); build_things(); build_privacy(); build_shop(); build_404()
+    build_gallery(); redirect('/building-tour/', '/photo-gallery/'); build_labs(); build_plan(); build_things(); build_privacy(); build_full_privacy(); build_terms(); build_shop(); build_404()
     # every other live Squarespace slug -> its new home
     redirect('/home/', '/'); redirect('/home-test/', '/'); redirect('/cart/', '/shop/'); redirect('/sponsor/', '/contact-6/')
     for p in json.load(open(os.path.join(SRC, 'products.json'))):

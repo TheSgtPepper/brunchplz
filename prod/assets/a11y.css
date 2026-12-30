@@ -1,0 +1,34 @@
+/* ---------- launch: WCAG AA contrast and focus ---------- */
+#bpzh,#bpz,#bpzl,#bpzc,#fam-bp{--pink:#c4006b}
+#bpzm{--pink:#ff1f8e}
+.bpx-ph em,.bpx-flogo em,.bpx-story em,.bpx-panel em{color:#ff1f8e!important}
+#bpzh .hero h1 em,#bpzh .mx .eyebrow,#bpzh .mx h2 span,#bpzh .merch h3 span,#bpz .merch h3 span,#bpzc .hd .t span{color:#ff1f8e!important}
+#bpzh .stats h2 em{color:#fff}
+#bpzh .stats i,#bpzh .ct .eyebrow,#bpzh .ctf label span,#bpzl .eyebrow,#bpzl .ctf label span,#bpzl .ctf label.ck small{opacity:1;color:#fff}
+#bpzl .ctf label.ck,#bpzl .ctf label.ck span{color:#fff}
+#bpzh .card.sold .dt,#bpzh .card.sold .theme,#bpzh .card.sold .dow,
+#bpz .card.sold .dt,#bpz .card.sold .theme,#bpz .card.sold .dow{color:#555}
+#bpzm .kick,#bpzh .kick{background:#c4006b;color:#fff}
+#bpzh .pink:hover,#bpz .pill:hover{background:#9e0057}
+#bpzm .pink,#bpzm .pink:hover{background:#c4006b;color:#fff!important}
+#bpzh-ov .cx,#bpz-ov .cx{background:#c4006b;color:#fff}
+#bpzc .ft{color:#555}
+#bpzc .m.u a{color:#fff}
+.bpx-fbot{color:#bbb}
+.bpx-legal{display:flex;flex-wrap:wrap;gap:10px 24px}
+.bpx-disclosure{font:400 13px/1.5 Inter,Helvetica,Arial,sans-serif;margin:0;color:inherit;letter-spacing:normal;text-transform:none}
+.bpx-panel .bpx-disclosure{color:#fff}
+.bpx-disclosure a,.bpx-panel .bpx-disclosure a,#bpzh .ct .bpx-disclosure a{color:inherit;text-decoration:underline;font-weight:700}
+.bpx-labs-disclosure{margin-top:16px;color:#333}
+#bpzc .chat-disclosure{margin:0;padding:8px 16px 0;border-top:1px solid #eee;font-size:12px;line-height:1.4;color:#444;background:#fff}
+#bpzc .chat-disclosure a,#bpzc .ho a{color:inherit;text-decoration:underline;font-weight:700}
+.bpx-form input:focus,.bpx-form textarea:focus{outline:3px solid var(--soft);outline-offset:2px}
+#bpzc form.in input:focus{outline:3px solid #c4006b;outline-offset:1px}
+.bpx-ph :focus-visible,.bpx-ft :focus-visible,.bpx-story :focus-visible,.bpx-panel :focus-visible,.bpx-lb :focus-visible,#bpzh .ct :focus-visible,#bpzl :focus-visible,#bpzc .ho :focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+#bpzh .stats,#bpzh .ct,#bpzl{background:#c4006b!important}
+#bpzc .ft a{color:#c4006b}
+#bpzc .m a{color:#c4006b}
+#bpzc .m.u a{color:#fff}
+#bpzm .pink:hover{background:#9e0057}
+#bpzh .rvs .eyebrow{color:#ff1f8e!important}

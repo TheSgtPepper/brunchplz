@@ -64,7 +64,7 @@ window.BPZ_NOTE_ACTION = window.BPZ_NOTE_ACTION || "https://submit.jotform.com/s
     <div class="hd"><div><p class="t d">Brunch, <span>please!</span></p><small>Ask about dates, tickets, seating &amp; more</small></div><button class="x" type="button" aria-label="Close chat">&times;</button></div>
     <div class="log" aria-live="polite"></div>
     <div class="chips"></div>
-    <form class="in"><input maxlength="500" placeholder="Ask a question…" aria-label="Your question" autocomplete="off" enterkeyhint="send"><button class="go" type="submit">Send</button></form>
+    <p class="chat-disclosure" id="bpzc-disclosure">Questions are sent to our automated chat service to generate an answer. Please don’t include private details. <a href="__PRIVACY__">Privacy Policy</a></p><form class="in"><input maxlength="500" placeholder="Ask a question…" aria-describedby="bpzc-disclosure" aria-label="Your question" autocomplete="off" enterkeyhint="send"><button class="go" type="submit">Send</button></form>
     <div class="ft"><span>Automated helper. It can't see orders.</span><a class="nt" role="button" tabindex="0">Still stuck? Send us a note</a></div>
   </div>
   <button class="bub" type="button" aria-label="Open chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/></svg><span>Ask us</span></button>
@@ -112,7 +112,7 @@ window.BPZ_NOTE_ACTION = window.BPZ_NOTE_ACTION || "https://submit.jotform.com/s
       '<input type="email" name="q3_q3_email1" placeholder="Email" maxlength="254" required autocomplete="email" aria-label="Email">' +
       '<textarea name="q5_q5_textarea3" maxlength="1000" required placeholder="What can we help with?" aria-label="Message"></textarea>' +
       '<input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<div class="err" role="alert"></div><button type="submit">Send</button>';
+      '<div class="err" role="alert"></div><button type="submit">Send</button><p class="chat-note-disclosure">Your note is sent to us through Jotform so we can reply. <a href="__PRIVACY__">Privacy Policy</a></p>';
     var ta0 = f.querySelector("textarea"); ta0.value = prefill(); ta0.dataset.auto = ta0.value;
     f.addEventListener("submit", function (ev) {
       if (f.website.value) { ev.preventDefault(); return; }
@@ -153,12 +153,29 @@ window.BPZ_NOTE_ACTION = window.BPZ_NOTE_ACTION || "https://submit.jotform.com/s
   form.addEventListener("submit", function (e) { e.preventDefault(); ask(input.value); });
   var noteLink = root.querySelector(".nt");
   noteLink.onclick = noteForm; noteLink.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); noteForm(); } };
-  function toggle(open) { root.classList.toggle("open", open); if (open && window.innerWidth > 560) setTimeout(function () { input.focus(); }, 50); scroll(); }
+  var chatTrigger = null;
+  var bubble = root.querySelector(".bub");
+  bubble.setAttribute("aria-expanded", "false");
+  bubble.setAttribute("aria-controls", "bpzc-panel");
+  root.querySelector(".pan").id = "bpzc-panel";
+  function toggle(open) {
+    var wasOpen = root.classList.contains("open");
+    if (open && !wasOpen) chatTrigger = document.activeElement;
+    root.classList.toggle("open", open);
+    bubble.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open && window.innerWidth > 560) setTimeout(function () { if (root.classList.contains("open")) input.focus(); }, 50);
+    if (open && window.innerWidth <= 560 && !wasOpen) setTimeout(function () { if (root.classList.contains("open") && !root.contains(document.activeElement)) root.querySelector(".x").focus(); }, 50);
+    if (!open && wasOpen) {
+      var target = chatTrigger && chatTrigger !== document.body && document.contains(chatTrigger) && chatTrigger.getClientRects().length ? chatTrigger : bubble;
+      target.focus({ preventScroll: true });
+    }
+    scroll();
+  }
   root.querySelector(".bub").onclick = function () { toggle(!root.classList.contains("open")); };
   root.querySelector(".x").onclick = function () { toggle(false); };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
   // hooks: any element with data-bpz-chat (e.g. the contact section's "Ask our chat bot" button) opens it; #chat in the URL too
-  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-bpz-chat]"); if (t) { e.preventDefault(); toggle(true); } });
+  document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-bpz-chat]"); if (t) { e.preventDefault(); t.focus({ preventScroll: true }); toggle(true); } });
   if (location.hash === "#chat") toggle(true);
   window.bpzChat = { open: function () { toggle(true); }, close: function () { toggle(false); }, ask: function (q) { toggle(true); ask(q); }, note: function () { toggle(true); noteForm(); } };
 })();
